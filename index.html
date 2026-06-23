@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coach Nick Trivia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --twilight-1:#123038;
+    --twilight-2:#0b1f25;
+    --pine:#0e2a2b;
+    --cream:#fbf4e6;
+    --cream-edge:#e7dcc3;
+    --ink:#1d2b2c;
+    --ink-soft:#4a5b59;
+    --ember:#ff7a3d;
+    --lake:#2bb7b3;
+    --sun:#ffc23d;
+    --berry:#e85d8a;
+    --correct:#2fa84f;
+    --correct-deep:#1e7d39;
+    --wrong:#d9534f;
+    --shadow:rgba(0,0,0,.35);
+    --team-0:#ff7a3d; --team-1:#2bb7b3; --team-2:#e85d8a; --team-3:#8b6df0;
+    --team-4:#ffc23d; --team-5:#3da5e8; --team-6:#ff5d7e; --team-7:#3fc18a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Inter",system-ui,-apple-system,sans-serif;
+    color:var(--cream);
+    background:
+      radial-gradient(120% 90% at 50% -10%, #1a4048 0%, var(--twilight-1) 38%, var(--twilight-2) 100%);
+    min-height:100%;
+    padding:18px clamp(12px,3vw,40px) 40px;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:"Bricolage Grotesque","Inter",sans-serif;}
+  .mono{font-family:"Space Mono",ui-monospace,monospace;}
+
+  /* ---------- bunting / pennant scoreboard ---------- */
+  .topbar{max-width:1180px;margin:0 auto 8px;}
+  .brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px;}
+  .brand .logo{
+    font-weight:800;font-size:clamp(1.4rem,3.4vw,2.3rem);letter-spacing:-.02em;
+    color:var(--cream);line-height:1;
+  }
+  .brand .logo .spark{color:var(--sun);}
+  .brand .tag{font-size:.8rem;color:#9fc0bd;letter-spacing:.14em;text-transform:uppercase;font-weight:600;}
+
+  .bunting{
+    display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start;
+    padding-top:36px;position:relative;min-height:10px;
+  }
+  .bunting::before{
+    content:"";position:absolute;top:6px;left:0;right:0;height:2px;
+    background:repeating-linear-gradient(90deg,#3a5b5f 0 14px,transparent 14px 22px);
+    opacity:.6;
+  }
+  .pennant{
+    position:relative;width:130px;padding:12px 12px 18px;
+    background:var(--pcolor,#ff7a3d);color:#10211f;
+    border-radius:8px 8px 0 0;box-shadow:0 6px 14px var(--shadow);
+    clip-path:polygon(0 0,100% 0,100% 78%,50% 100%,0 78%);
+    transform-origin:top center;transition:transform .25s ease;
+  }
+  .pennant .pname{font-family:"Bricolage Grotesque";font-weight:700;font-size:.95rem;
+    line-height:1.05;margin-bottom:4px;word-break:break-word;}
+  .pennant .pscore{font-family:"Space Mono";font-weight:700;font-size:1.6rem;line-height:1;}
+  .pennant .crown{position:absolute;top:-25px;left:50%;transform:translateX(-50%);
+    font-size:1.7rem;line-height:1;z-index:3;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));display:none;}
+  .pennant.leader{transform:translateY(-3px) scale(1.04);}
+  .pennant.leader .crown{display:block;}
+  .pennant .delta{
+    position:absolute;top:6px;right:8px;font-family:"Space Mono";font-weight:700;
+    font-size:.85rem;color:#0c3a17;opacity:0;
+  }
+  .pennant .delta.show{animation:pop 1.1s ease forwards;}
+  @keyframes pop{0%{opacity:0;transform:translateY(6px)}25%{opacity:1;transform:translateY(-4px)}80%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+
+  /* ---------- shared card frame ---------- */
+  .stage{max-width:1180px;margin:0 auto;}
+  .panel{
+    background:var(--cream);color:var(--ink);
+    border-radius:20px;border:1px solid var(--cream-edge);
+    box-shadow:0 18px 40px var(--shadow);
+    padding:clamp(20px,3vw,34px);
+  }
+
+  /* ---------- setup ---------- */
+  .setup-grid{display:grid;gap:26px;}
+  .setup h2{font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.02em;color:var(--ink);}
+  .setup .lead{color:var(--ink-soft);margin:6px 0 4px;max-width:60ch;}
+  .field-label{font-weight:700;color:var(--ink);margin-bottom:10px;display:block;font-size:1.02rem;}
+  .team-inputs{display:flex;flex-direction:column;gap:10px;}
+  .team-row-input{display:flex;align-items:center;gap:10px;}
+  .swatch{width:22px;height:22px;border-radius:6px;flex:0 0 auto;box-shadow:inset 0 0 0 2px rgba(0,0,0,.12);}
+  input[type=text]{
+    flex:1;font-family:inherit;font-size:1.05rem;padding:12px 14px;
+    border:2px solid var(--cream-edge);border-radius:12px;background:#fffdf8;color:var(--ink);
+  }
+  input[type=text]:focus{outline:none;border-color:var(--lake);box-shadow:0 0 0 4px rgba(43,183,179,.2);}
+  .btn{
+    font-family:"Bricolage Grotesque";font-weight:700;font-size:1.02rem;
+    border:none;border-radius:12px;padding:13px 20px;cursor:pointer;
+    color:#10211f;background:var(--sun);transition:transform .08s ease,filter .15s ease;
+    box-shadow:0 4px 0 rgba(0,0,0,.18);
+  }
+  .btn:hover{filter:brightness(1.05);}
+  .btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18);}
+  .btn.ghost{background:transparent;color:var(--ink);box-shadow:none;border:2px solid var(--cream-edge);}
+  .btn.ember{background:var(--ember);color:#fff;}
+  .btn.big{font-size:1.25rem;padding:16px 30px;}
+  .btn.icon{padding:11px 14px;background:#efe6d2;color:var(--ink);box-shadow:none;}
+  .row-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+  .seg{display:inline-flex;background:#efe6d2;border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap;}
+  .seg button{
+    font-family:"Inter";font-weight:600;border:none;background:transparent;color:var(--ink-soft);
+    padding:9px 16px;border-radius:9px;cursor:pointer;font-size:.98rem;
+  }
+  .seg button[aria-pressed=true]{background:var(--ink);color:var(--cream);}
+  .toggle{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:600;cursor:pointer;}
+  .toggle input{width:20px;height:20px;accent-color:var(--lake);}
+  .hint{color:var(--ink-soft);font-size:.9rem;}
+
+  /* ---------- play ---------- */
+  .playbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:14px;flex-wrap:wrap;}
+  .progress-wrap{flex:1;min-width:200px;}
+  .progress-meta{display:flex;justify-content:space-between;font-size:.85rem;color:#9fc0bd;
+    font-family:"Space Mono";margin-bottom:6px;letter-spacing:.02em;}
+  .progress-track{height:8px;border-radius:99px;background:#22454c;overflow:hidden;}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--lake),var(--sun));border-radius:99px;transition:width .35s ease;}
+
+  .qhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+  .eyebrow{font-family:"Space Mono";font-weight:700;text-transform:uppercase;letter-spacing:.12em;
+    font-size:.8rem;color:#10211f;background:var(--lake);padding:6px 12px;border-radius:99px;}
+  .diff{font-family:"Space Mono";font-weight:700;font-size:.78rem;letter-spacing:.08em;
+    padding:6px 12px;border-radius:99px;text-transform:uppercase;}
+  .diff.E{background:#dff3e3;color:var(--correct-deep);}
+  .diff.M{background:#fdeecb;color:#9a6a09;}
+  .diff.H{background:#fbe0d6;color:#b23c1a;}
+  .pts{margin-left:auto;font-family:"Space Mono";font-weight:700;color:var(--ink);font-size:1rem;}
+  .pts b{font-size:1.25rem;}
+
+  .question{font-family:"Bricolage Grotesque";font-weight:700;color:var(--ink);
+    font-size:clamp(1.5rem,3.6vw,2.6rem);line-height:1.12;letter-spacing:-.015em;margin-bottom:22px;}
+
+  .answers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px;}
+  .answer{
+    display:flex;align-items:center;gap:16px;text-align:left;
+    background:#fffdf8;border:2px solid var(--cream-edge);border-radius:16px;
+    padding:18px 20px;font-family:"Inter";font-weight:600;color:var(--ink);
+    font-size:clamp(1.05rem,1.9vw,1.45rem);position:relative;min-height:84px;cursor:default;
+    transition:border-color .2s ease,background .2s ease,opacity .2s ease,transform .2s ease;
+  }
+  .answer .letter{
+    flex:0 0 auto;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+    font-family:"Bricolage Grotesque";font-weight:800;font-size:1.4rem;color:#10211f;
+  }
+  .answer[data-i="0"] .letter{background:var(--ember);color:#fff;}
+  .answer[data-i="1"] .letter{background:var(--lake);}
+  .answer[data-i="2"] .letter{background:var(--sun);}
+  .answer[data-i="3"] .letter{background:var(--berry);color:#fff;}
+  .answer .picks{margin-left:auto;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:42%;}
+  .pick-chip{font-size:.72rem;font-family:"Space Mono";font-weight:700;color:#10211f;
+    padding:3px 8px;border-radius:99px;line-height:1.2;}
+  .answer.correct{border-color:var(--correct);background:#e9f8ec;}
+  .answer.correct .letter{background:var(--correct);color:#fff;}
+  .answer.is-wrong{opacity:.5;}
+  .answer .mark{position:absolute;top:-12px;right:-8px;font-size:1.5rem;display:none;}
+  .answer.correct .mark{display:block;}
+
+  /* ---------- team picks ---------- */
+  .picks-block{border-top:2px dashed var(--cream-edge);padding-top:18px;}
+  .picks-title{font-family:"Bricolage Grotesque";font-weight:700;color:var(--ink);font-size:1.05rem;margin-bottom:4px;}
+  .picks-sub{color:var(--ink-soft);font-size:.88rem;margin-bottom:14px;}
+  .team-pick{display:flex;align-items:center;gap:12px;padding:8px 0;flex-wrap:wrap;}
+  .team-pill{display:flex;align-items:center;gap:9px;min-width:150px;font-weight:700;color:var(--ink);}
+  .team-dot{width:16px;height:16px;border-radius:5px;flex:0 0 auto;}
+  .choice-set{display:flex;gap:8px;flex-wrap:wrap;}
+  .choice{
+    width:50px;height:46px;border-radius:11px;border:2px solid var(--cream-edge);
+    background:#fffdf8;font-family:"Bricolage Grotesque";font-weight:800;font-size:1.15rem;
+    color:var(--ink-soft);cursor:pointer;transition:transform .08s ease;
+  }
+  .choice:hover{transform:translateY(-1px);}
+  .choice[aria-pressed=true]{color:#10211f;border-color:transparent;
+    box-shadow:0 0 0 2px rgba(0,0,0,.1) inset;}
+  .team-result{font-family:"Space Mono";font-weight:700;font-size:.95rem;margin-left:6px;display:none;}
+  .team-result.hit{color:var(--correct-deep);display:inline;}
+  .team-result.miss{color:var(--wrong);display:inline;}
+
+  .reveal-fact{
+    margin-top:16px;background:#f3ead6;border-radius:14px;padding:14px 18px;
+    color:var(--ink);font-size:1rem;display:none;border-left:5px solid var(--sun);
+  }
+  .reveal-fact.show{display:block;}
+  .reveal-fact b{font-family:"Bricolage Grotesque";}
+
+  .controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap;}
+
+  /* ---------- end ---------- */
+  .end h2{font-size:clamp(1.8rem,4vw,2.6rem);color:var(--ink);letter-spacing:-.02em;text-align:center;}
+  .winner-line{text-align:center;color:var(--ink-soft);margin:8px 0 26px;font-size:1.1rem;}
+  .standings{display:flex;flex-direction:column;gap:10px;max-width:560px;margin:0 auto;}
+  .stand-row{display:flex;align-items:center;gap:14px;background:#fffdf8;border:2px solid var(--cream-edge);
+    border-radius:14px;padding:14px 18px;}
+  .stand-rank{font-family:"Bricolage Grotesque";font-weight:800;font-size:1.4rem;width:42px;color:var(--ink-soft);}
+  .stand-row.first{border-color:var(--sun);background:#fff9e9;}
+  .stand-row.first .stand-rank{color:var(--ember);}
+  .stand-name{font-weight:700;color:var(--ink);font-size:1.2rem;display:flex;align-items:center;gap:10px;}
+  .stand-score{margin-left:auto;font-family:"Space Mono";font-weight:700;font-size:1.4rem;color:var(--ink);}
+  .end-actions{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap;}
+
+  canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:50;}
+
+  /* ---------- final round ---------- */
+  .eyebrow.final{background:var(--sun);color:#3a2700;}
+  .final-panel{box-shadow:0 0 0 3px var(--sun),0 18px 40px var(--shadow);}
+  .final-title{font-family:"Bricolage Grotesque";font-weight:800;color:var(--ink);
+    font-size:clamp(1.6rem,3.6vw,2.4rem);letter-spacing:-.02em;margin:16px 0 4px;}
+  .bet-tag{font-family:"Space Mono";font-size:.72rem;font-weight:700;background:var(--ink);
+    color:var(--cream);padding:2px 9px;border-radius:99px;margin-left:6px;}
+  .wager-list{display:flex;flex-direction:column;gap:12px;margin:18px 0 8px;}
+  .wager-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fffdf8;
+    border:2px solid var(--cream-edge);border-radius:14px;padding:12px 16px;}
+  .wager-row .bank{color:var(--ink-soft);font-weight:700;min-width:78px;}
+  .wager-ctl{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap;}
+  .wager-input{width:96px;font-family:"Space Mono";font-weight:700;font-size:1.1rem;text-align:center;
+    padding:10px;border:2px solid var(--cream-edge);border-radius:10px;background:#fff;color:var(--ink);}
+  .wager-input:focus{outline:none;border-color:var(--lake);box-shadow:0 0 0 4px rgba(43,183,179,.2);}
+  .stepper{font-size:1.3rem;line-height:1;width:44px;}
+  .quick{font-family:"Inter";font-weight:700;font-size:.9rem;}
+
+  @media (max-width:640px){
+    .answers{grid-template-columns:1fr;}
+    .answer .picks{max-width:100%;}
+    .pennant{width:108px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;}
+  }
+  .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">
+    <div class="logo">Coach Nick <span class="spark">Trivia</span></div>
+  </div>
+  <div class="bunting" id="bunting" aria-label="Team scoreboard"></div>
+</div>
+
+<main class="stage" id="stage"></main>
+<canvas id="confetti"></canvas>
+
+<script>
+/* ============================ QUESTION BANK ============================ */
+const PTS = {E:100, M:200, H:300};
+const QUESTIONS = [
+  // GEOGRAPHY
+  {cat:"Geography", diff:"M", q:"What is the capital of Australia?", opts:["Sydney","Canberra","Melbourne","Perth"], a:1, fact:"Canberra was built from scratch as a compromise between rival cities Sydney and Melbourne."},
+  {cat:"Geography", diff:"H", q:"What is the largest desert on Earth?", opts:["The Sahara","The Gobi","Antarctica","The Arabian"], a:2, fact:"A desert is defined by how little rain falls, not by heat — Antarctica is the biggest, driest desert of all."},
+  {cat:"Geography", diff:"H", q:"Which African country famously was never fully colonized by Europeans?", opts:["Kenya","Ethiopia","Nigeria","Ghana"], a:1, fact:"Ethiopia defeated an invading army at the Battle of Adwa in 1896 and kept its independence."},
+  {cat:"Geography", diff:"M", q:"Most of the Amazon rainforest sits inside which country?", opts:["Peru","Colombia","Brazil","Venezuela"], a:2, fact:"About 60% of the Amazon is in Brazil — it's so big it makes its own rain."},
+  {cat:"Geography", diff:"M", q:"Which country has the most natural lakes in the world?", opts:["Russia","United States","Canada","Finland"], a:2, fact:"Canada has more lake water than all the other countries on Earth combined."},
+
+  // SPACE
+  {cat:"Space", diff:"M", q:"Which planet has the most moons?", opts:["Jupiter","Saturn","Neptune","Uranus"], a:1, fact:"Saturn keeps gaining moons as telescopes improve — astronomers have now confirmed nearly 300."},
+  {cat:"Space", diff:"H", q:"Which is the hottest planet in our solar system?", opts:["Mercury","Venus","Mars","Jupiter"], a:1, fact:"Venus is closer to nothing special, but its thick atmosphere traps heat, making it hotter than Mercury."},
+  {cat:"Space", diff:"M", q:"About how long does sunlight take to travel to Earth?", opts:["8 seconds","8 minutes","8 hours","8 days"], a:1, fact:"Light is the fastest thing there is, yet the Sun is so far it still takes about 8 minutes."},
+  {cat:"Space", diff:"H", q:"Which planet rotates almost completely on its side?", opts:["Mars","Saturn","Uranus","Neptune"], a:2, fact:"Uranus is tipped about 98 degrees, probably knocked over by a giant collision long ago."},
+  {cat:"Space", diff:"E", q:"What is the name of the galaxy we live in?", opts:["Andromeda","The Milky Way","The Whirlpool","The Sombrero"], a:1, fact:"Our galaxy holds somewhere between 100 and 400 billion stars."},
+
+  // ANIMALS & NATURE
+  {cat:"Animals", diff:"H", q:"How many hearts does an octopus have?", opts:["One","Two","Three","Eight"], a:2, fact:"Two hearts pump blood to the gills and one pumps it to the rest of the body."},
+  {cat:"Animals", diff:"M", q:"Which is the only mammal that can truly fly?", opts:["Flying squirrel","Bat","Sugar glider","Colugo"], a:1, fact:"The others only glide — bats are the only mammals with real powered flight."},
+  {cat:"Animals", diff:"M", q:"What is a group of crows called?", opts:["A flock","A murder","A pack","A herd"], a:1, fact:"Animal group names get weird — owls come in a 'parliament'."},
+  {cat:"Animals", diff:"H", q:"Which animal has the largest eyes on the planet?", opts:["Blue whale","Giant squid","Ostrich","Elephant"], a:1, fact:"A giant squid's eye can be as big as a dinner plate to catch faint light in the deep sea."},
+  {cat:"Animals", diff:"E", q:"What is the fastest land animal?", opts:["Cheetah","Pronghorn","Lion","Greyhound"], a:0, fact:"A cheetah can sprint around 70 mph, but only for a few seconds."},
+
+  // HUMAN BODY
+  {cat:"Human Body", diff:"M", q:"What is the largest organ in the human body?", opts:["The liver","The brain","The skin","The lungs"], a:2, fact:"Stretched out, an adult's skin would cover about two square meters."},
+  {cat:"Human Body", diff:"H", q:"Where is the smallest bone in your body?", opts:["In the toe","In the ear","In the nose","In the finger"], a:1, fact:"It's called the stapes, and it's about the size of a grain of rice."},
+  {cat:"Human Body", diff:"M", q:"Roughly how many bones does an adult human have?", opts:["106","156","206","306"], a:2, fact:"Babies are born with around 300 — many of them fuse together as kids grow up."},
+  {cat:"Human Body", diff:"M", q:"Which blood cells help your body fight infection?", opts:["Red cells","White cells","Plasma","Platelets"], a:1, fact:"White blood cells are the soldiers of your immune system."},
+  {cat:"Human Body", diff:"H", q:"What is the hardest substance in the human body?", opts:["Bone","Tooth enamel","Fingernail","Cartilage"], a:1, fact:"Enamel is even harder than bone — but unlike bone, it can't repair itself."},
+
+  // HISTORY & CIVILIZATIONS
+  {cat:"History", diff:"M", q:"Which civilization built Machu Picchu high in the Andes mountains?", opts:["The Maya","The Aztec","The Inca","The Olmec"], a:2, fact:"The Inca built it around 1450 — with no wheels, no iron tools, and no written language."},
+  {cat:"History", diff:"E", q:"Hieroglyphics were a writing system used by which people?", opts:["Ancient Greeks","Ancient Egyptians","Romans","Vikings"], a:1, fact:"The Rosetta Stone finally let scholars crack the code of the symbols."},
+  {cat:"History", diff:"E", q:"In which country would you find the Great Wall?", opts:["Japan","India","China","Mongolia"], a:2, fact:"It isn't one wall — it's many sections built over more than 1,000 years."},
+  {cat:"History", diff:"M", q:"Which of the ancient Seven Wonders is the only one still standing today?", opts:["The Hanging Gardens","The Colossus of Rhodes","The Great Pyramid of Giza","The Lighthouse of Alexandria"], a:2, fact:"It's also the oldest of the seven wonders by far."},
+  {cat:"History", diff:"H", q:"The Aztec capital, Tenochtitlan, was built on top of what?", opts:["A mountain","An island in a lake","A desert","A tall cliff"], a:1, fact:"It sat in the middle of a lake — today that spot is Mexico City."},
+
+  // MYTHOLOGY
+  {cat:"Mythology", diff:"E", q:"In Greek myth, who is the king of the gods?", opts:["Poseidon","Hades","Zeus","Apollo"], a:2, fact:"Zeus ruled the sky and hurled lightning bolts at anyone who annoyed him."},
+  {cat:"Mythology", diff:"M", q:"In Norse mythology, what is the name of Thor's hammer?", opts:["Gungnir","Mjölnir","Excalibur","Aegis"], a:1, fact:"Legend said only someone truly worthy could even lift it."},
+  {cat:"Mythology", diff:"M", q:"Which three-headed dog guards the underworld in Greek myth?", opts:["Cerberus","The Hydra","Pegasus","The Minotaur"], a:0, fact:"Capturing Cerberus was the very last of Hercules' twelve labors."},
+  {cat:"Mythology", diff:"M", q:"Who flew too close to the Sun with wings made of wax and feathers?", opts:["Hermes","Icarus","Perseus","Jason"], a:1, fact:"The wax melted, the feathers fell out, and down he went into the sea."},
+  {cat:"Mythology", diff:"M", q:"A mythical creature that is half human and half horse is called a what?", opts:["Minotaur","Centaur","Satyr","Sphinx"], a:1, fact:"A satyr is the half-human, half-goat one — easy to mix up!"},
+
+  // INVENTIONS & TECH
+  {cat:"Inventions", diff:"M", q:"What did Johannes Gutenberg invent around the year 1440?", opts:["The telescope","The printing press","The steam engine","The compass"], a:1, fact:"It made books cheap to copy and spread new ideas across Europe."},
+  {cat:"Inventions", diff:"E", q:'What does the "www" in a web address stand for?', opts:["World Web Wire","World Wide Web","Wide World Web","Web World Wide"], a:1, fact:"Tim Berners-Lee invented the World Wide Web back in 1989."},
+  {cat:"Inventions", diff:"M", q:"Which scientist is famous for describing the laws of gravity and motion?", opts:["Einstein","Newton","Galileo","Darwin"], a:1, fact:"The story goes that a falling apple gave Isaac Newton the idea."},
+  {cat:"Inventions", diff:"H", q:"Which early machine, designed by Charles Babbage, is seen as an ancestor of the computer?", opts:["The Analytical Engine","The Turing Machine","The Enigma","The Difference Loom"], a:0, fact:"Ada Lovelace wrote what's considered the first computer program for it — long before electricity!"},
+  {cat:"Inventions", diff:"E", q:"Before electric bulbs, what did people most often use to light a room at night?", opts:["Neon lights","Candles and oil lamps","LED strips","Flashlights"], a:1, fact:"Edison's practical light bulb didn't arrive until 1879."},
+
+  // WORDS & LANGUAGE
+  {cat:"Words", diff:"M", q:"What do you call a word that reads the same forwards and backwards?", opts:["Synonym","Palindrome","Homonym","Anagram"], a:1, fact:'"Racecar," "level," and "kayak" are all palindromes.'},
+  {cat:"Words", diff:"H", q:'A word that imitates a sound — like "buzz" or "boom" — is called what?', opts:["Metaphor","Onomatopoeia","Simile","Alliteration"], a:1, fact:'"Sizzle," "splash," and "click" all do the same thing.'},
+  {cat:"Words", diff:"M", q:"Which language has the most native speakers in the world?", opts:["English","Spanish","Mandarin Chinese","Hindi"], a:2, fact:"English is spoken by more people overall, but Mandarin has the most people who grew up speaking it."},
+  {cat:"Words", diff:"E", q:"What is a baby kangaroo called?", opts:["A calf","A joey","A cub","A kit"], a:1, fact:"A newborn joey is about the size of a jellybean."},
+  {cat:"Words", diff:"M", q:'A comparison using the words "like" or "as" is called what?', opts:["A metaphor","A simile","An idiom","A pun"], a:1, fact:'"Brave as a lion" is a simile; "he is a lion in battle" is a metaphor.'},
+
+  // MATH & LOGIC
+  {cat:"Math & Logic", diff:"H", q:"Is the number zero even or odd?", opts:["Even","Odd","Neither","Both"], a:0, fact:"Zero divides by 2 with nothing left over, so it counts as even."},
+  {cat:"Math & Logic", diff:"M", q:"What is the only even prime number?", opts:["1","2","4","0"], a:1, fact:"Every other even number can be divided by 2, so 2 is the lone even prime."},
+  {cat:"Math & Logic", diff:"H", q:"What number comes next: 1, 1, 2, 3, 5, 8, ... ?", opts:["11","12","13","15"], a:2, fact:"It's the Fibonacci sequence — add the two numbers before it (5 + 8 = 13)."},
+  {cat:"Math & Logic", diff:"M", q:"The three angles inside any triangle always add up to how many degrees?", opts:["90°","180°","270°","360°"], a:1, fact:"It's true for every flat triangle, whether it's tiny or huge."},
+  {cat:"Math & Logic", diff:"M", q:'In the numbers 4, 7, 7, 9, what is the "mode"?', opts:["4","7","9","6.75"], a:1, fact:"The mode is the value that shows up most often — here, 7 appears twice."},
+
+  // ART, MUSIC & CULTURE
+  {cat:"Art & Music", diff:"E", q:"Who painted the Mona Lisa?", opts:["Michelangelo","Leonardo da Vinci","Picasso","Raphael"], a:1, fact:"Da Vinci carried it around for years and never declared it finished."},
+  {cat:"Art & Music", diff:"M", q:"How many keys does a standard full-size piano have?", opts:["66","76","88","100"], a:2, fact:"That's 52 white keys and 36 black ones."},
+  {cat:"Art & Music", diff:"M", q:"What are the three primary colors of paint?", opts:["Red, green, blue","Red, yellow, blue","Orange, green, purple","Black, white, gray"], a:1, fact:"Mixing pairs of these makes the secondary colors: orange, green, and purple."},
+  {cat:"Art & Music", diff:"M", q:"Which of these instruments belongs to the brass family?", opts:["Violin","Trumpet","Flute","Piano"], a:1, fact:"Brass players make sound by buzzing their lips, not by blowing over a reed."},
+
+  // FOOD AROUND THE WORLD
+  {cat:"Food", diff:"M", q:"Chocolate is made from the seeds of which plant?", opts:["Coffee","Cacao","Vanilla","Sugarcane"], a:1, fact:"The Maya and Aztecs drank chocolate as a bitter, spicy beverage."},
+  {cat:"Food", diff:"H", q:"Which spice is the most expensive in the world by weight?", opts:["Cinnamon","Saffron","Pepper","Nutmeg"], a:1, fact:"It's hand-picked from crocus flowers — it takes thousands of flowers to make one ounce."},
+  {cat:"Food", diff:"E", q:"Sushi originally comes from which country?", opts:["China","Korea","Japan","Thailand"], a:2, fact:"Early sushi was actually a clever way to keep fish from spoiling using rice."},
+
+  // SPORTS & GAMES
+  {cat:"Sports", diff:"M", q:"In which country did the ancient Olympic Games begin?", opts:["Italy","Greece","Egypt","France"], a:1, fact:"They were held in Olympia, Greece, starting around 776 BC."},
+  {cat:"Sports", diff:"E", q:"How many rings are on the Olympic flag?", opts:["Four","Five","Six","Seven"], a:1, fact:"The five linked rings stand for five inhabited continents coming together."},
+  {cat:"Sports", diff:"M", q:'Which sport uses a "shuttlecock"?', opts:["Tennis","Badminton","Squash","Cricket"], a:1, fact:"A smashed shuttlecock can fly off the racket at over 200 mph."},
+
+  // WEIRD & FUN FACTS
+  {cat:"Weird & True", diff:"H", q:"Which food can last for thousands of years without spoiling?", opts:["Rice","Honey","Salt","Bread"], a:1, fact:"Edible honey has been found sealed inside ancient Egyptian tombs."},
+  {cat:"Weird & True", diff:"M", q:"What is the tallest building in the world?", opts:["Shanghai Tower","Burj Khalifa","Empire State Building","Eiffel Tower"], a:1, fact:"The Burj Khalifa in Dubai stands about 828 meters tall — over half a mile."},
+  {cat:"Weird & True", diff:"M", q:"In a storm, why do you usually see lightning before you hear thunder?", opts:["Light travels faster than sound","Thunder is quieter","Lightning is closer","Your eyes are faster than your ears"], a:0, fact:"Count the seconds between the flash and the boom to estimate how far away the storm is."},
+  {cat:"Weird & True", diff:"E", q:"What gas do plants pull from the air to make their food?", opts:["Oxygen","Carbon dioxide","Nitrogen","Helium"], a:1, fact:"They breathe in carbon dioxide and give off oxygen as a leftover — handy for us!"},
+  {cat:"Weird & True", diff:"M", q:"Which of these is NOT a state of matter?", opts:["Solid","Liquid","Gas","Powder"], a:3, fact:"Powder is just a solid broken into tiny bits — the real fourth state is plasma."},
+
+  // DINOSAURS & PREHISTORIC LIFE
+  {cat:"Dinosaurs", diff:"M", q:"Which lived on Earth first — Stegosaurus or Tyrannosaurus rex?", opts:["Stegosaurus","Tyrannosaurus rex","They lived at the same time","Neither was a dinosaur"], a:0, fact:"Stegosaurus is so ancient that T. rex actually lived closer in time to us than to Stegosaurus!"},
+  {cat:"Dinosaurs", diff:"E", q:"Which dinosaur had three horns and a large bony frill behind its head?", opts:["Triceratops","Velociraptor","Brachiosaurus","Ankylosaurus"], a:0, fact:"The name 'Triceratops' actually means 'three-horned face.'"},
+  {cat:"Dinosaurs", diff:"M", q:"Most scientists think the dinosaurs died out after what struck Earth about 66 million years ago?", opts:["A giant asteroid","A huge iceberg","A swarm of insects","A solar flare"], a:0, fact:"A city-sized asteroid hit near today's Mexico and changed the climate across the whole planet."},
+  {cat:"Dinosaurs", diff:"E", q:"The woolly mammoth was a furry, ice-age cousin of which animal alive today?", opts:["The rhino","The elephant","The hippo","The bear"], a:1, fact:"Mammoths had thick fur and long curved tusks to survive the freezing ice age."},
+  {cat:"Dinosaurs", diff:"H", q:"Roughly how long ago did the last non-bird dinosaurs disappear?", opts:["6,000 years ago","About 66 million years ago","About 500 million years ago","About 10,000 years ago"], a:1, fact:"Birds are actually living dinosaurs — so in a way, dinosaurs never fully vanished!"},
+
+  // OCEANS & MARINE LIFE
+  {cat:"Oceans", diff:"E", q:"What mainly causes the ocean's tides to rise and fall each day?", opts:["The wind","The Moon's gravity","Fish swimming","Heat from the Earth"], a:1, fact:"The Moon's gravity tugs on the oceans, pulling the water into high and low tides."},
+  {cat:"Oceans", diff:"M", q:"The deepest known place in all the oceans is which trench?", opts:["The Mariana Trench","The Atlantic Trench","The Sahara Trench","The Caribbean Trench"], a:0, fact:"It's so deep that Mount Everest could sink inside it and still be underwater."},
+  {cat:"Oceans", diff:"M", q:"What is a coral reef actually built from?", opts:["Colorful rocks","Tiny living animals","Underwater plants","Hardened sand"], a:1, fact:"Coral is made by tiny animals called polyps; Australia's Great Barrier Reef is the largest living structure on Earth."},
+  {cat:"Oceans", diff:"M", q:"Which deep-sea fish dangles a glowing lure to attract prey in the dark?", opts:["Clownfish","Anglerfish","Pufferfish","Swordfish"], a:1, fact:"No sunlight reaches the deep sea, so the anglerfish makes its own light to hunt."},
+  {cat:"Oceans", diff:"H", q:"The pitch-black deep ocean zone where no sunlight reaches is sometimes called the ___ zone.", opts:["sunlight","midnight","rainbow","surface"], a:1, fact:"Below about 1,000 meters it's completely dark all the time — the midnight zone."},
+
+  // EARTH'S FORCES — GEOLOGY & WEATHER
+  {cat:"Earth & Weather", diff:"M", q:"Earth's hard outer shell is cracked into giant moving pieces called what?", opts:["Tectonic plates","Magma blocks","Crust cubes","Lava sheets"], a:0, fact:"Where these slowly-moving plates meet, you get earthquakes and volcanoes."},
+  {cat:"Earth & Weather", diff:"E", q:"What do we call the hot melted rock once it erupts out of a volcano?", opts:["Lava","Mud","Steam","Coal"], a:0, fact:"Underground it's called magma; the moment it pours out, it's called lava."},
+  {cat:"Earth & Weather", diff:"M", q:"A huge spinning storm with a calm 'eye' in the middle, formed over warm oceans, is a ___.", opts:["tornado","hurricane","blizzard","earthquake"], a:1, fact:"The very same kind of storm is called a typhoon in other parts of the world."},
+  {cat:"Earth & Weather", diff:"M", q:"Which instrument measures the strength of an earthquake?", opts:["A thermometer","A seismometer","A barometer","A telescope"], a:1, fact:"A seismometer senses the shaking waves that ripple through the ground."},
+  {cat:"Earth & Weather", diff:"H", q:"Which type of cloud is the tall, towering one that brings thunderstorms?", opts:["Cirrus","Cumulonimbus","Stratus","Fog"], a:1, fact:"A cumulonimbus cloud can pile up taller than Mount Everest, packed with lightning and hail."},
+
+  // PLANTS & TREES
+  {cat:"Plants & Trees", diff:"E", q:"Which part of a plant usually soaks up water and anchors it in the ground?", opts:["The roots","The flower","The leaves","The fruit"], a:0, fact:"Roots drink up water and minerals from the soil and hold the plant steady."},
+  {cat:"Plants & Trees", diff:"M", q:"The tallest living trees in the world are which kind?", opts:["Oak trees","Coast redwoods","Palm trees","Pine trees"], a:1, fact:"A redwood named Hyperion in California is about 380 feet tall — taller than the Statue of Liberty."},
+  {cat:"Plants & Trees", diff:"M", q:"The giant 'corpse flower' is famous for smelling like what, to attract flies?", opts:["Roses","Rotting meat","Fresh bread","Chocolate"], a:1, fact:"Its disgusting stink fools flies into visiting and pollinating it."},
+  {cat:"Plants & Trees", diff:"M", q:"How can you estimate the age of a tree that's been cut down?", opts:["By counting its rings","By weighing it","By measuring its leaves","By its color"], a:0, fact:"A tree usually adds one ring each year, so the rings count up its age."},
+  {cat:"Plants & Trees", diff:"M", q:"What makes the Venus flytrap so unusual?", opts:["It glows at night","It catches and eats insects","It can walk","It grows underwater"], a:1, fact:"It snaps shut on bugs to get nutrients that its poor, boggy soil can't provide."},
+
+  // MONEY & ECONOMIES
+  {cat:"Money & Trade", diff:"E", q:"What is the name of the money used in Japan?", opts:["The yuan","The yen","The won","The rupee"], a:1, fact:"China uses the yuan, Korea the won, and India the rupee — easy to mix up!"},
+  {cat:"Money & Trade", diff:"M", q:"Many countries across Europe share one common currency called the ___.", opts:["dollar","euro","pound","franc"], a:1, fact:"More than 20 European countries use the euro, though the UK kept its own pound."},
+  {cat:"Money & Trade", diff:"M", q:"Before money was invented, people mostly traded by doing what?", opts:["Bartering — swapping goods directly","Using credit cards","Mailing checks","Using gold coins only"], a:0, fact:"Bartering means trading things straight across — like swapping a chicken for a loaf of bread."},
+  {cat:"Money & Trade", diff:"E", q:"Which money is used in the United Kingdom?", opts:["The euro","The pound","The dollar","The peso"], a:1, fact:"It's called the pound sterling, one of the oldest currencies still used today."},
+  {cat:"Money & Trade", diff:"H", q:"When a country sells its extra goods to other countries, that's called ___.", opts:["importing","exporting","bartering","saving"], a:1, fact:"Exporting is selling abroad; importing is buying from other countries."},
+
+  // FLAGS & COUNTRY SYMBOLS
+  {cat:"Flags & Symbols", diff:"E", q:"Which country's flag is a single red circle on a white background, standing for the sun?", opts:["China","Japan","South Korea","Turkey"], a:1, fact:"Japan is nicknamed 'the Land of the Rising Sun.'"},
+  {cat:"Flags & Symbols", diff:"E", q:"A single red maple leaf sits in the middle of which country's flag?", opts:["Canada","Norway","Switzerland","Brazil"], a:0, fact:"The maple leaf is Canada's national symbol."},
+  {cat:"Flags & Symbols", diff:"M", q:"On the flag of the United States, what do the 50 stars represent?", opts:["50 presidents","50 states","50 wars","50 years"], a:1, fact:"The 13 stripes stand for the original 13 colonies."},
+  {cat:"Flags & Symbols", diff:"M", q:"Which flightless bird is a national symbol of New Zealand — and a nickname for its people?", opts:["The emu","The kiwi","The ostrich","The penguin"], a:1, fact:"New Zealanders are often affectionately called 'Kiwis.'"},
+  {cat:"Flags & Symbols", diff:"H", q:"A special song that represents a country, often played when its athletes win gold, is its national ___.", opts:["motto","anthem","emblem","pledge"], a:1, fact:"You'll hear a country's anthem on the medal podium at the Olympics."},
+
+  // EXPLORERS & GREAT JOURNEYS
+  {cat:"Explorers", diff:"M", q:"Whose expedition was the first to sail all the way around the world, even though he died partway through?", opts:["Christopher Columbus","Ferdinand Magellan","Marco Polo","Captain Cook"], a:1, fact:"Magellan was killed during the voyage, but his crew completed the first trip around the globe."},
+  {cat:"Explorers", diff:"M", q:"Marco Polo is famous for his long overland journey from Europe to which country?", opts:["Australia","China","Brazil","Egypt"], a:1, fact:"He traveled the Silk Road and later wrote a famous book about his years in China."},
+  {cat:"Explorers", diff:"H", q:"Who led the first team to reach the South Pole, back in 1911?", opts:["Roald Amundsen","Neil Armstrong","Edmund Hillary","Christopher Columbus"], a:0, fact:"Norwegian explorer Roald Amundsen beat a rival British team to the Pole by about a month."},
+  {cat:"Explorers", diff:"M", q:"Who were the first two people to reach the very top of Mount Everest, in 1953?", opts:["Hillary and Tenzing","Lewis and Clark","Armstrong and Aldrin","Scott and Shackleton"], a:0, fact:"Edmund Hillary and Tenzing Norgay stood together on the world's highest peak."},
+  {cat:"Explorers", diff:"E", q:"Who was the first person to walk on the Moon, in 1969?", opts:["Buzz Aldrin","Yuri Gagarin","Neil Armstrong","John Glenn"], a:2, fact:"Neil Armstrong stepped down first; Buzz Aldrin followed about twenty minutes later."},
+
+  // SIMPLE MACHINES & HOW GADGETS WORK
+  {cat:"How Things Work", diff:"E", q:"A seesaw on a playground is an example of which simple machine?", opts:["A lever","A pulley","A screw","A wedge"], a:0, fact:"A lever balances on a pivot point called a fulcrum to lift or move things."},
+  {cat:"How Things Work", diff:"M", q:"Which simple machine is basically a ramp that helps move things up to a higher place?", opts:["A pulley","An inclined plane","A wheel and axle","A screw"], a:1, fact:"A ramp lets you raise a heavy load using less force, just over a longer distance."},
+  {cat:"How Things Work", diff:"M", q:"What flows through the wires in your home to power your lights and gadgets?", opts:["Water","Electricity","Air","Sound"], a:1, fact:"Electricity is a flow of tiny charged particles called electrons."},
+  {cat:"How Things Work", diff:"M", q:"A magnet has two poles. If you push two of the SAME pole together, they will ___.", opts:["stick tightly together","push each other away","vanish","turn to liquid"], a:1, fact:"Opposite poles attract, but two like poles repel — they push apart."},
+  {cat:"How Things Work", diff:"H", q:"Which of these is NOT one of the six simple machines?", opts:["Lever","Pulley","Engine","Wedge"], a:2, fact:"The six are the lever, wheel and axle, pulley, inclined plane, wedge, and screw — an engine is a complex machine made of many parts."},
+
+  // WORLD LANGUAGES & WRITING
+  {cat:"Languages & Codes", diff:"E", q:"'Hola' is a way to say hello in which language?", opts:["French","Spanish","German","Italian"], a:1, fact:"In French you'd say 'bonjour,' and in Italian 'ciao.'"},
+  {cat:"Languages & Codes", diff:"M", q:"Which writing system uses raised dots that people read by touch with their fingertips?", opts:["Morse code","Braille","Hieroglyphics","Sign language"], a:1, fact:"Braille was created by Louis Braille, who was blind himself, when he was still a teenager."},
+  {cat:"Languages & Codes", diff:"M", q:"Morse code sends messages using combinations of what?", opts:["Colors","Dots and dashes","Numbers only","Hand claps"], a:1, fact:"The famous emergency signal SOS is three dots, three dashes, three dots."},
+  {cat:"Languages & Codes", diff:"M", q:"Instead of an alphabet, written Chinese uses thousands of symbols called what?", opts:["Letters","Characters","Numerals","Emojis"], a:1, fact:"A single character can stand for a whole word or idea."},
+  {cat:"Languages & Codes", diff:"H", q:"Words like 'safari' and 'ketchup' are examples of words that English ___ from other languages.", opts:["invented","borrowed","banned","translated"], a:1, fact:"English has borrowed thousands of words — 'safari' comes from Swahili and means 'journey.'"},
+
+  // FESTIVALS & TRADITIONS AROUND THE WORLD
+  {cat:"Festivals", diff:"E", q:"Diwali, the 'festival of lights,' is an important celebration in which country?", opts:["India","Japan","Egypt","Norway"], a:0, fact:"People light rows of little oil lamps called diyas to celebrate."},
+  {cat:"Festivals", diff:"M", q:"The 'Day of the Dead' (Día de los Muertos), when families honor relatives who have passed away, comes from which country?", opts:["Spain","Mexico","Italy","Greece"], a:1, fact:"Families build colorful altars with marigold flowers, photos, and favorite foods."},
+  {cat:"Festivals", diff:"M", q:"Lunar New Year is often celebrated with the color red and which kind of parade?", opts:["A dragon or lion dance","A reindeer parade","An elephant march","A penguin walk"], a:0, fact:"The dragon and lion dances are believed to scare off bad luck and welcome a good year."},
+  {cat:"Festivals", diff:"M", q:"Carnival, famous for giant parades, music, and dancing, is most famously celebrated in which country?", opts:["Brazil","Canada","India","Russia"], a:0, fact:"Rio de Janeiro in Brazil throws one of the biggest Carnival celebrations on Earth."},
+  {cat:"Festivals", diff:"M", q:"In the Lunar New Year tradition, each year in a repeating 12-year cycle is named after a what?", opts:["Color","Animal","Planet","Number"], a:1, fact:"The zodiac animals include the rat, ox, tiger, rabbit, dragon, snake, and more."},
+];
+
+/* Trickier questions saved for the Final round (kept out of the main deck). */
+const FINAL_QUESTIONS = [
+  {cat:"World Geography", q:"Which country has the most pyramids in the world?", opts:["Egypt","Sudan","Mexico","Peru"], a:1, fact:"Sudan has more than 200 pyramids — far more than Egypt — built long ago by the kingdom of Kush."},
+  {cat:"Planet Earth", q:"Which is the only continent that lies in all four hemispheres — north, south, east, and west?", opts:["Asia","Africa","South America","Antarctica"], a:1, fact:"The equator and the prime meridian both cross Africa, so it sits in all four hemispheres at once."},
+  {cat:"Wild Nature", q:"Bananas are very slightly radioactive because they're rich in which element?", opts:["Iron","Potassium","Calcium","Sodium"], a:1, fact:"A form of potassium makes bananas a tiny, totally harmless source of radiation."},
+  {cat:"Inventions", q:"The 'QWERTY' keyboard layout was designed in the 1870s mainly to do what?", opts:["Help people type faster","Keep early typewriters from jamming","Save ink","Look more stylish"], a:1, fact:"Spacing out the common letters stopped the old metal typewriter arms from clashing and sticking."},
+  {cat:"Number Sense", q:"How many different ways can you put the three letters A, B, C in order?", opts:["3","6","9","12"], a:1, fact:"3 × 2 × 1 = 6 — mathematicians call that '3 factorial'."},
+  {cat:"Animal Kingdom", q:"Where is a shrimp's heart located?", opts:["In its tail","In its head","In its leg","In its claw"], a:1, fact:"A shrimp's heart sits right behind its head, not in the middle of its body."},
+  {cat:"World Geography", q:"Russia is so wide that it spans how many time zones?", opts:["5","8","11","24"], a:2, fact:"When it's morning on one side of Russia, it's already evening on the other."},
+];
+
+const TEAM_COLORS = ['var(--team-0)','var(--team-1)','var(--team-2)','var(--team-3)','var(--team-4)','var(--team-5)','var(--team-6)','var(--team-7)'];
+
+/* ============================ STATE ============================ */
+const state = {
+  phase:'setup',
+  teams:[],            // {name, color, score}
+  deck:[],             // selected & shuffled questions
+  idx:0,
+  picks:{},            // teamIndex -> answerIndex (for current question)
+  revealed:false,
+  count:15,
+  shuffle:true,
+  finalEnabled:true,  // end with a wager round
+  inFinal:false,
+  finalQ:null,
+  wagers:{},          // teamIndex -> wagered points (final round)
+};
+
+const stage = document.getElementById('stage');
+const buntingEl = document.getElementById('bunting');
+
+/* ============================ HELPERS ============================ */
+function shuffled(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+function leaderScore(){ return Math.max(0, ...state.teams.map(t=>t.score)); }
+
+/* ============================ BUNTING / SCOREBOARD ============================ */
+function renderBunting(deltas){
+  if(state.teams.length===0){ buntingEl.innerHTML=''; return; }
+  const lead = leaderScore();
+  buntingEl.innerHTML = state.teams.map((t,i)=>{
+    const isLeader = t.score>0 && t.score===lead && state.phase!=='setup';
+    const dv = deltas ? deltas[i] : 0;
+    const d = dv ? `<span class="delta show" ${dv<0?'style="color:#8a1f1f"':''}>${dv>0?'+'+dv:'−'+Math.abs(dv)}</span>` : '';
+    return `<div class="pennant ${isLeader?'leader':''}" style="--pcolor:${t.color}">
+      <span class="crown">👑</span>${d}
+      <div class="pname">${escapeHtml(t.name)}</div>
+      <div class="pscore">${t.score}</div>
+    </div>`;
+  }).join('');
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+/* ============================ SETUP SCREEN ============================ */
+function renderSetup(){
+  state.phase='setup';
+  if(state.teams.length===0){
+    state.teams=[{name:'Team 1',color:TEAM_COLORS[0],score:0},{name:'Team 2',color:TEAM_COLORS[1],score:0}];
+  }
+  renderBunting();
+  stage.innerHTML = `
+  <div class="panel setup">
+    <div class="setup-grid">
+      <div>
+        <h2>Set up your game</h2>
+        <p class="lead">Add a team for each group of campers. During the game you'll tap one answer per team, then reveal to score everyone at once.</p>
+      </div>
+
+      <div>
+        <span class="field-label">Teams</span>
+        <div class="team-inputs" id="teamInputs"></div>
+        <div class="row-actions" style="margin-top:12px;">
+          <button class="btn icon" id="addTeam">+ Add team</button>
+          <span class="hint">Up to 8 teams.</span>
+        </div>
+      </div>
+
+      <div>
+        <span class="field-label">How many questions?</span>
+        <div class="seg" id="countSeg" role="group" aria-label="Number of questions">
+          ${[10,15,20,30].map(n=>`<button data-count="${n}" aria-pressed="${state.count===n}">${n}</button>`).join('')}
+          <button data-count="all" aria-pressed="${state.count==='all'}">All ${QUESTIONS.length}</button>
+        </div>
+      </div>
+
+      <div class="row-actions" style="justify-content:space-between;">
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <label class="toggle"><input type="checkbox" id="shuffleChk" ${state.shuffle?'checked':''}> Shuffle the questions</label>
+          <label class="toggle"><input type="checkbox" id="finalChk" ${state.finalEnabled?'checked':''}> End with a Final Question (teams bet their points)</label>
+        </div>
+        <button class="btn ember big" id="startBtn">Start the trivia →</button>
+      </div>
+    </div>
+  </div>`;
+
+  drawTeamInputs();
+
+  document.getElementById('addTeam').onclick=()=>{
+    if(state.teams.length>=8) return;
+    const i=state.teams.length;
+    state.teams.push({name:`Team ${i+1}`,color:TEAM_COLORS[i],score:0});
+    drawTeamInputs(); renderBunting();
+  };
+  document.getElementById('countSeg').onclick=(e)=>{
+    const b=e.target.closest('button'); if(!b)return;
+    const v=b.dataset.count; state.count = v==='all'?'all':parseInt(v,10);
+    [...e.currentTarget.children].forEach(c=>c.setAttribute('aria-pressed', c===b));
+  };
+  document.getElementById('shuffleChk').onchange=(e)=>state.shuffle=e.target.checked;
+  document.getElementById('finalChk').onchange=(e)=>state.finalEnabled=e.target.checked;
+  document.getElementById('startBtn').onclick=startGame;
+}
+
+function drawTeamInputs(){
+  const wrap=document.getElementById('teamInputs');
+  wrap.innerHTML=state.teams.map((t,i)=>`
+    <div class="team-row-input">
+      <span class="swatch" style="background:${t.color}"></span>
+      <input type="text" value="${escapeHtml(t.name)}" data-i="${i}" maxlength="20" aria-label="Team ${i+1} name">
+      ${state.teams.length>1?`<button class="btn icon" data-del="${i}" aria-label="Remove team">✕</button>`:''}
+    </div>`).join('');
+  wrap.querySelectorAll('input').forEach(inp=>{
+    inp.oninput=e=>{state.teams[+e.target.dataset.i].name=e.target.value; renderBunting();};
+  });
+  wrap.querySelectorAll('[data-del]').forEach(btn=>{
+    btn.onclick=e=>{
+      state.teams.splice(+e.target.dataset.del,1);
+      state.teams.forEach((t,i)=>t.color=TEAM_COLORS[i]);
+      drawTeamInputs(); renderBunting();
+    };
+  });
+}
+
+/* ============================ GAME FLOW ============================ */
+function startGame(){
+  state.teams.forEach(t=>t.score=0);
+  state.inFinal=false; state.finalQ=null; state.wagers={};
+  const base = state.shuffle ? shuffled(QUESTIONS) : QUESTIONS.slice();
+  state.deck = state.count==='all' ? base : base.slice(0, Math.min(state.count, base.length));
+  state.idx=0; state.phase='play';
+  loadQuestion();
+}
+
+/* Returns whichever question is currently on screen (normal or final). */
+function currentQuestion(){ return state.inFinal ? state.finalQ : state.deck[state.idx]; }
+
+function loadQuestion(){
+  state.picks={}; state.revealed=false;
+  renderBunting();
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q=currentQuestion();
+  const fin=state.inFinal;
+  const total=state.deck.length;
+  const pct= fin ? 100 : Math.round(((state.idx)/total)*100);
+  const metaLeft = fin ? 'FINAL QUESTION' : `QUESTION ${state.idx+1} / ${total}`;
+  const headRight = fin
+    ? `<span class="pts">bets are locked</span>`
+    : `<span class="diff ${q.diff}">${({E:'Warm-up',M:'Tricky',H:'Brain-buster'})[q.diff]}</span>
+       <span class="pts">worth <b>${PTS[q.diff]}</b></span>`;
+  stage.innerHTML=`
+  <div class="panel ${fin?'final-panel':''}">
+    <div class="playbar">
+      <div class="progress-wrap">
+        <div class="progress-meta"><span>${metaLeft}</span><span>${q.cat.toUpperCase()}</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+      </div>
+    </div>
+
+    <div class="qhead">
+      <span class="eyebrow ${fin?'final':''}">${fin?'⭐ Final Question':escapeHtml(q.cat)}</span>
+      ${headRight}
+    </div>
+
+    <div class="question">${escapeHtml(q.q)}</div>
+
+    <div class="answers" id="answers">
+      ${q.opts.map((o,i)=>`
+        <div class="answer" data-i="${i}">
+          <span class="letter">${'ABCD'[i]}</span>
+          <span class="atext">${escapeHtml(o)}</span>
+          <span class="mark">✓</span>
+          <span class="picks" id="picks-${i}"></span>
+        </div>`).join('')}
+    </div>
+
+    <div class="picks-block">
+      <div class="picks-title">Lock in each team's answer</div>
+      <div class="picks-sub">Tap the letter each team chose. You can change it until you reveal.</div>
+      <div id="teamPicks"></div>
+    </div>
+
+    <div class="reveal-fact" id="fact"><b>Did you know?</b> ${escapeHtml(q.fact)}</div>
+
+    <div class="controls">
+      <button class="btn ghost" id="backBtn" ${(fin||state.idx===0)?'disabled style="opacity:.4;cursor:default"':''}>← Back</button>
+      <button class="btn ember big" id="revealBtn">Reveal answer</button>
+    </div>
+  </div>`;
+
+  drawTeamPicks();
+  document.getElementById('revealBtn').onclick=()=> state.revealed ? nextQuestion() : revealAnswer();
+  const back=document.getElementById('backBtn');
+  if(!fin && state.idx>0) back.onclick=()=>{state.idx--; loadQuestion();};
+}
+
+function drawTeamPicks(){
+  const q=currentQuestion();
+  const fin=state.inFinal;
+  const wrap=document.getElementById('teamPicks');
+  wrap.innerHTML=state.teams.map((t,ti)=>`
+    <div class="team-pick">
+      <span class="team-pill"><span class="team-dot" style="background:${t.color}"></span>${escapeHtml(t.name)}${fin?` <span class="bet-tag">bet ${state.wagers[ti]||0}</span>`:''}</span>
+      <div class="choice-set" data-team="${ti}">
+        ${q.opts.map((_,ai)=>`<button class="choice" data-team="${ti}" data-ans="${ai}" aria-pressed="false">${'ABCD'[ai]}</button>`).join('')}
+      </div>
+      <span class="team-result" id="res-${ti}"></span>
+    </div>`).join('');
+
+  wrap.querySelectorAll('.choice').forEach(btn=>{
+    btn.onclick=()=>{
+      if(state.revealed) return;
+      const ti=+btn.dataset.team, ai=+btn.dataset.ans;
+      state.picks[ti]=ai;
+      // single select within a team
+      wrap.querySelectorAll(`.choice[data-team="${ti}"]`).forEach(b=>{
+        const on=+b.dataset.ans===ai;
+        b.setAttribute('aria-pressed', on);
+        b.style.background = on ? state.teams[ti].color : '';
+      });
+      refreshAnswerChips();
+    };
+  });
+  refreshAnswerChips();
+}
+
+function refreshAnswerChips(){
+  const q=currentQuestion();
+  for(let ai=0; ai<q.opts.length; ai++){
+    const box=document.getElementById('picks-'+ai);
+    if(!box) continue;
+    const chips=[];
+    state.teams.forEach((t,ti)=>{
+      if(state.picks[ti]===ai){
+        chips.push(`<span class="pick-chip" style="background:${t.color}">${escapeHtml(t.name)}</span>`);
+      }
+    });
+    box.innerHTML=chips.join('');
+  }
+}
+
+function revealAnswer(){
+  const q=currentQuestion();
+  const fin=state.inFinal;
+  state.revealed=true;
+  const deltas={};
+  // mark answer cards
+  document.querySelectorAll('#answers .answer').forEach(card=>{
+    const i=+card.dataset.i;
+    if(i===q.a) card.classList.add('correct');
+    else card.classList.add('is-wrong');
+  });
+  // score teams
+  state.teams.forEach((t,ti)=>{
+    const res=document.getElementById('res-'+ti);
+    const picked=state.picks[ti];
+    if(fin){
+      const bet=state.wagers[ti]||0;
+      if(picked===q.a){
+        t.score+=bet; deltas[ti]=bet;
+        res.className='team-result hit'; res.textContent= bet>0?`correct +${bet}`:'correct (bet 0)';
+      } else {
+        t.score-=bet; if(t.score<0) t.score=0; deltas[ti]= bet>0?-bet:0;
+        res.className='team-result miss';
+        res.textContent= picked===undefined ? (bet>0?`no answer −${bet}`:'no answer') : (bet>0?`✕ −${bet}`:'✕');
+      }
+    } else {
+      if(picked===undefined){
+        res.className='team-result miss'; res.textContent='no answer';
+      } else if(picked===q.a){
+        t.score += PTS[q.diff]; deltas[ti]=PTS[q.diff];
+        res.className='team-result hit'; res.textContent=`correct +${PTS[q.diff]}`;
+      } else {
+        res.className='team-result miss'; res.textContent='✕';
+      }
+    }
+    // freeze the choice buttons
+    document.querySelectorAll(`.choice[data-team="${ti}"]`).forEach(b=>b.disabled=true);
+  });
+  document.getElementById('fact').classList.add('show');
+  const btn=document.getElementById('revealBtn');
+  if(fin) btn.textContent='See final scores →';
+  else btn.textContent = (state.idx < state.deck.length-1 || state.finalEnabled) ? 'Next →' : 'See final scores →';
+  renderBunting(deltas);
+}
+
+function nextQuestion(){
+  if(state.inFinal){ renderEnd(); return; }
+  if(state.idx < state.deck.length-1){ state.idx++; loadQuestion(); return; }
+  if(state.finalEnabled){ startFinal(); return; }
+  renderEnd();
+}
+
+/* ============================ FINAL ROUND ============================ */
+function startFinal(){
+  state.inFinal=true;
+  state.finalQ = shuffled(FINAL_QUESTIONS)[0];
+  state.wagers={}; state.teams.forEach((t,ti)=>state.wagers[ti]=0);
+  state.picks={}; state.revealed=false;
+  renderBunting();
+  renderFinalWager();
+}
+
+function renderFinalWager(){
+  state.phase='final-wager';
+  const q=state.finalQ;
+  stage.innerHTML=`
+  <div class="panel final-panel">
+    <div class="qhead">
+      <span class="eyebrow final">⭐ Final Question</span>
+      <span class="pts">category: <b>${escapeHtml(q.cat)}</b></span>
+    </div>
+    <h2 class="final-title">Place your bets</h2>
+    <p class="picks-sub" style="font-size:1.02rem;margin-bottom:6px;">Each team bets some of its points on the upcoming <b>${escapeHtml(q.cat)}</b> question. Get it right and you <b>win</b> that many points; get it wrong and you <b>lose</b> them. You can't bet more than you have.</p>
+    <div class="wager-list" id="wagerList"></div>
+    <div class="controls">
+      <button class="btn ghost" id="skipFinal">Skip the final</button>
+      <button class="btn ember big" id="lockBtn">Lock in bets & show the question →</button>
+    </div>
+  </div>`;
+  drawWagerList();
+  document.getElementById('lockBtn').onclick=()=>{ state.phase='play'; renderQuestion(); };
+  document.getElementById('skipFinal').onclick=()=>{ renderEnd(); };
+}
+
+function drawWagerList(){
+  const wrap=document.getElementById('wagerList');
+  wrap.innerHTML=state.teams.map((t,ti)=>{
+    const max=t.score;
+    const w=state.wagers[ti]||0;
+    return `<div class="wager-row" data-team="${ti}">
+      <span class="team-pill"><span class="team-dot" style="background:${t.color}"></span>${escapeHtml(t.name)}</span>
+      <span class="bank mono">${t.score} pts</span>
+      <div class="wager-ctl">
+        <button class="btn icon stepper" data-step="-50" ${max===0?'disabled':''}>−</button>
+        <input type="number" class="wager-input" inputmode="numeric" min="0" max="${max}" value="${w}" data-team="${ti}" ${max===0?'disabled':''} aria-label="${escapeHtml(t.name)} bet">
+        <button class="btn icon stepper" data-step="50" ${max===0?'disabled':''}>+</button>
+        <button class="btn icon quick" data-quick="half" ${max===0?'disabled':''}>Half</button>
+        <button class="btn icon quick" data-quick="all" ${max===0?'disabled':''}>All in</button>
+      </div>
+      ${max===0?'<span class="hint">no points to bet</span>':''}
+    </div>`;
+  }).join('');
+
+  function setW(ti,val){
+    const max=state.teams[ti].score;
+    val=Math.max(0, Math.min(max, Math.round(val)||0));
+    state.wagers[ti]=val;
+    const inp=wrap.querySelector(`.wager-input[data-team="${ti}"]`);
+    if(inp) inp.value=val;
+  }
+  wrap.querySelectorAll('.wager-input').forEach(inp=>{
+    inp.oninput=()=>setW(+inp.dataset.team, parseInt(inp.value,10));
+    inp.onblur=()=>setW(+inp.dataset.team, parseInt(inp.value,10));
+  });
+  wrap.querySelectorAll('.stepper').forEach(b=>{
+    b.onclick=()=>{const ti=+b.closest('.wager-row').dataset.team; setW(ti,(state.wagers[ti]||0)+(+b.dataset.step));};
+  });
+  wrap.querySelectorAll('.quick').forEach(b=>{
+    b.onclick=()=>{const ti=+b.closest('.wager-row').dataset.team; const max=state.teams[ti].score;
+      setW(ti, b.dataset.quick==='all' ? max : Math.floor(max/2));};
+  });
+}
+
+/* ============================ END SCREEN ============================ */
+function renderEnd(){
+  state.phase='end';
+  renderBunting();
+  const ranked=state.teams.map((t,i)=>({...t})).sort((a,b)=>b.score-a.score);
+  const top=ranked[0];
+  const tie = ranked.filter(t=>t.score===top.score).length>1;
+  stage.innerHTML=`
+  <div class="panel end">
+    <h2>${tie?"It's a tie at the top!":'🏆 '+escapeHtml(top.name)+' wins!'}</h2>
+    <p class="winner-line">${tie?'Incredible — a dead heat. Sudden-death tiebreaker, anyone?':escapeHtml(top.name)+' takes the crown with '+top.score+' points.'}</p>
+    <div class="standings">
+      ${ranked.map((t,i)=>`
+        <div class="stand-row ${i===0&&!tie?'first':''}">
+          <span class="stand-rank">${i===0?'🥇':i===1?'🥈':i===2?'🥉':'#'+(i+1)}</span>
+          <span class="stand-name"><span class="team-dot" style="background:${t.color}"></span>${escapeHtml(t.name)}</span>
+          <span class="stand-score">${t.score}</span>
+        </div>`).join('')}
+    </div>
+    <div class="end-actions">
+      <button class="btn ember big" id="againBtn">Play again (same teams)</button>
+      <button class="btn ghost" id="newBtn">New setup</button>
+    </div>
+  </div>`;
+  document.getElementById('againBtn').onclick=()=>{ startGame(); };
+  document.getElementById('newBtn').onclick=()=>{ renderSetup(); };
+  if(!tie) launchConfetti();
+}
+
+/* ============================ CONFETTI ============================ */
+function launchConfetti(){
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv=document.getElementById('confetti'); const ctx=cv.getContext('2d');
+  cv.width=innerWidth; cv.height=innerHeight;
+  const colors=['#ff7a3d','#2bb7b3','#ffc23d','#e85d8a','#8b6df0','#3fc18a'];
+  const bits=Array.from({length:140},()=>({
+    x:Math.random()*cv.width, y:-20-Math.random()*cv.height*0.5,
+    r:4+Math.random()*6, c:colors[(Math.random()*colors.length)|0],
+    vy:2+Math.random()*4, vx:-2+Math.random()*4, rot:Math.random()*6, vr:-.2+Math.random()*.4
+  }));
+  let frames=0;
+  (function anim(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    bits.forEach(b=>{
+      b.x+=b.vx; b.y+=b.vy; b.rot+=b.vr;
+      ctx.save(); ctx.translate(b.x,b.y); ctx.rotate(b.rot);
+      ctx.fillStyle=b.c; ctx.fillRect(-b.r/2,-b.r/2,b.r,b.r*1.6); ctx.restore();
+    });
+    frames++;
+    if(frames<260) requestAnimationFrame(anim);
+    else ctx.clearRect(0,0,cv.width,cv.height);
+  })();
+}
+
+/* ============================ KEYBOARD ============================ */
+document.addEventListener('keydown',e=>{
+  if(state.phase!=='play') return;
+  if(e.key==='Enter'){ e.preventDefault(); state.revealed?nextQuestion():revealAnswer(); }
+  if(e.key==='ArrowLeft' && !state.inFinal && state.idx>0 && !state.revealed){ state.idx--; loadQuestion(); }
+});
+
+/* ============================ BOOT ============================ */
+renderSetup();
+</script>
+</body>
+</html>
