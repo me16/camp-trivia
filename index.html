@@ -217,6 +217,12 @@
 
   canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:50;}
 
+  /* ---------- bonus follow-up ---------- */
+  .bonus-panel{box-shadow:0 0 0 3px var(--berry),0 18px 40px var(--shadow);}
+  .eyebrow.bonus{background:var(--berry);color:#fff;}
+  .team-pick.out{opacity:.5;}
+  .satout{font-family:"Space Mono";font-size:.8rem;color:var(--ink-soft);margin-left:6px;}
+
   /* ---------- final round ---------- */
   .eyebrow.final{background:var(--sun);color:#3a2700;}
   .final-panel{box-shadow:0 0 0 3px var(--sun),0 18px 40px var(--shadow);}
@@ -262,172 +268,323 @@
 const PTS = {E:100, M:200, H:300};
 const QUESTIONS = [
   // GEOGRAPHY
-  {cat:"Geography", diff:"M", q:"What is the capital of Australia?", opts:["Sydney","Canberra","Melbourne","Perth"], a:1, fact:"Canberra was built from scratch as a compromise between rival cities Sydney and Melbourne."},
-  {cat:"Geography", diff:"H", q:"What is the largest desert on Earth?", opts:["The Sahara","The Gobi","Antarctica","The Arabian"], a:2, fact:"A desert is defined by how little rain falls, not by heat — Antarctica is the biggest, driest desert of all."},
-  {cat:"Geography", diff:"H", q:"Which African country famously was never fully colonized by Europeans?", opts:["Kenya","Ethiopia","Nigeria","Ghana"], a:1, fact:"Ethiopia defeated an invading army at the Battle of Adwa in 1896 and kept its independence."},
-  {cat:"Geography", diff:"M", q:"Most of the Amazon rainforest sits inside which country?", opts:["Peru","Colombia","Brazil","Venezuela"], a:2, fact:"About 60% of the Amazon is in Brazil — it's so big it makes its own rain."},
-  {cat:"Geography", diff:"M", q:"Which country has the most natural lakes in the world?", opts:["Russia","United States","Canada","Finland"], a:2, fact:"Canada has more lake water than all the other countries on Earth combined."},
+  {cat:"Geography", diff:"M", q:"What is the capital of Australia?", opts:["Canberra","Sydney","Melbourne","Perth"], a:0, fact:"Canberra was built from scratch as a compromise between rival cities Sydney and Melbourne."},
+  {cat:"Geography", diff:"H", q:"What is the largest desert on Earth?", opts:["The Sahara","The Gobi","The Arabian","Antarctica"], a:3, fact:"A desert is defined by how little rain falls, not by heat — Antarctica is the biggest, driest desert of all."},
+  {cat:"Geography", diff:"H", q:"Which African country famously was never fully colonized by Europeans?", opts:["Kenya","Nigeria","Ethiopia","Ghana"], a:2, fact:"Ethiopia defeated an invading army at the Battle of Adwa in 1896 and kept its independence."},
+  {cat:"Geography", diff:"M", q:"Most of the Amazon rainforest sits inside which country?", opts:["Venezuela","Peru","Brazil","Colombia"], a:2, fact:"About 60% of the Amazon is in Brazil — it's so big it makes its own rain."},
+  {cat:"Geography", diff:"M", q:"Which country has the most natural lakes in the world?", opts:["Finland","Canada","United States","Russia"], a:1, fact:"Canada has more lake water than all the other countries on Earth combined."},
 
   // SPACE
-  {cat:"Space", diff:"M", q:"Which planet has the most moons?", opts:["Jupiter","Saturn","Neptune","Uranus"], a:1, fact:"Saturn keeps gaining moons as telescopes improve — astronomers have now confirmed nearly 300."},
-  {cat:"Space", diff:"H", q:"Which is the hottest planet in our solar system?", opts:["Mercury","Venus","Mars","Jupiter"], a:1, fact:"Venus is closer to nothing special, but its thick atmosphere traps heat, making it hotter than Mercury."},
-  {cat:"Space", diff:"M", q:"About how long does sunlight take to travel to Earth?", opts:["8 seconds","8 minutes","8 hours","8 days"], a:1, fact:"Light is the fastest thing there is, yet the Sun is so far it still takes about 8 minutes."},
-  {cat:"Space", diff:"H", q:"Which planet rotates almost completely on its side?", opts:["Mars","Saturn","Uranus","Neptune"], a:2, fact:"Uranus is tipped about 98 degrees, probably knocked over by a giant collision long ago."},
-  {cat:"Space", diff:"E", q:"What is the name of the galaxy we live in?", opts:["Andromeda","The Milky Way","The Whirlpool","The Sombrero"], a:1, fact:"Our galaxy holds somewhere between 100 and 400 billion stars."},
+  {cat:"Space", diff:"M", q:"Which planet has the most moons?", opts:["Saturn","Neptune","Uranus","Jupiter"], a:0, fact:"Saturn keeps gaining moons as telescopes improve — astronomers have now confirmed nearly 300."},
+  {cat:"Space", diff:"H", q:"Which is the hottest planet in our solar system?", opts:["Venus","Mars","Jupiter","Mercury"], a:0, fact:"Venus is closer to nothing special, but its thick atmosphere traps heat, making it hotter than Mercury."},
+  {cat:"Space", diff:"M", q:"About how long does sunlight take to travel to Earth?", opts:["8 minutes","8 hours","8 seconds","8 days"], a:0, fact:"Light is the fastest thing there is, yet the Sun is so far it still takes about 8 minutes."},
+  {cat:"Space", diff:"H", q:"Which planet rotates almost completely on its side?", opts:["Mars","Uranus","Saturn","Neptune"], a:1, fact:"Uranus is tipped about 98 degrees, probably knocked over by a giant collision long ago."},
+  {cat:"Space", diff:"E", q:"What is the name of the galaxy we live in?", opts:["The Whirlpool","Andromeda","The Milky Way","The Sombrero"], a:2, fact:"Our galaxy holds somewhere between 100 and 400 billion stars."},
 
   // ANIMALS & NATURE
-  {cat:"Animals", diff:"H", q:"How many hearts does an octopus have?", opts:["One","Two","Three","Eight"], a:2, fact:"Two hearts pump blood to the gills and one pumps it to the rest of the body."},
+  {cat:"Animals", diff:"H", q:"How many hearts does an octopus have?", opts:["One","Eight","Three","Two"], a:2, fact:"Two hearts pump blood to the gills and one pumps it to the rest of the body."},
   {cat:"Animals", diff:"M", q:"Which is the only mammal that can truly fly?", opts:["Flying squirrel","Bat","Sugar glider","Colugo"], a:1, fact:"The others only glide — bats are the only mammals with real powered flight."},
   {cat:"Animals", diff:"M", q:"What is a group of crows called?", opts:["A flock","A murder","A pack","A herd"], a:1, fact:"Animal group names get weird — owls come in a 'parliament'."},
-  {cat:"Animals", diff:"H", q:"Which animal has the largest eyes on the planet?", opts:["Blue whale","Giant squid","Ostrich","Elephant"], a:1, fact:"A giant squid's eye can be as big as a dinner plate to catch faint light in the deep sea."},
-  {cat:"Animals", diff:"E", q:"What is the fastest land animal?", opts:["Cheetah","Pronghorn","Lion","Greyhound"], a:0, fact:"A cheetah can sprint around 70 mph, but only for a few seconds."},
+  {cat:"Animals", diff:"H", q:"Which animal has the largest eyes on the planet?", opts:["Ostrich","Giant squid","Blue whale","Elephant"], a:1, fact:"A giant squid's eye can be as big as a dinner plate to catch faint light in the deep sea."},
+  {cat:"Animals", diff:"E", q:"What is the fastest land animal?", opts:["Lion","Pronghorn","Greyhound","Cheetah"], a:3, fact:"A cheetah can sprint around 70 mph, but only for a few seconds."},
 
   // HUMAN BODY
-  {cat:"Human Body", diff:"M", q:"What is the largest organ in the human body?", opts:["The liver","The brain","The skin","The lungs"], a:2, fact:"Stretched out, an adult's skin would cover about two square meters."},
-  {cat:"Human Body", diff:"H", q:"Where is the smallest bone in your body?", opts:["In the toe","In the ear","In the nose","In the finger"], a:1, fact:"It's called the stapes, and it's about the size of a grain of rice."},
-  {cat:"Human Body", diff:"M", q:"Roughly how many bones does an adult human have?", opts:["106","156","206","306"], a:2, fact:"Babies are born with around 300 — many of them fuse together as kids grow up."},
-  {cat:"Human Body", diff:"M", q:"Which blood cells help your body fight infection?", opts:["Red cells","White cells","Plasma","Platelets"], a:1, fact:"White blood cells are the soldiers of your immune system."},
-  {cat:"Human Body", diff:"H", q:"What is the hardest substance in the human body?", opts:["Bone","Tooth enamel","Fingernail","Cartilage"], a:1, fact:"Enamel is even harder than bone — but unlike bone, it can't repair itself."},
+  {cat:"Human Body", diff:"M", q:"What is the largest organ in the human body?", opts:["The skin","The liver","The brain","The lungs"], a:0, fact:"Stretched out, an adult's skin would cover about two square meters."},
+  {cat:"Human Body", diff:"H", q:"Where is the smallest bone in your body?", opts:["In the toe","In the nose","In the ear","In the finger"], a:2, fact:"It's called the stapes, and it's about the size of a grain of rice."},
+  {cat:"Human Body", diff:"M", q:"Roughly how many bones does an adult human have?", opts:["306","156","106","206"], a:3, fact:"Babies are born with around 300 — many of them fuse together as kids grow up."},
+  {cat:"Human Body", diff:"M", q:"Which blood cells help your body fight infection?", opts:["Platelets","Red cells","White cells","Plasma"], a:2, fact:"White blood cells are the soldiers of your immune system."},
+  {cat:"Human Body", diff:"H", q:"What is the hardest substance in the human body?", opts:["Cartilage","Tooth enamel","Bone","Fingernail"], a:1, fact:"Enamel is even harder than bone — but unlike bone, it can't repair itself."},
 
   // HISTORY & CIVILIZATIONS
-  {cat:"History", diff:"M", q:"Which civilization built Machu Picchu high in the Andes mountains?", opts:["The Maya","The Aztec","The Inca","The Olmec"], a:2, fact:"The Inca built it around 1450 — with no wheels, no iron tools, and no written language."},
-  {cat:"History", diff:"E", q:"Hieroglyphics were a writing system used by which people?", opts:["Ancient Greeks","Ancient Egyptians","Romans","Vikings"], a:1, fact:"The Rosetta Stone finally let scholars crack the code of the symbols."},
-  {cat:"History", diff:"E", q:"In which country would you find the Great Wall?", opts:["Japan","India","China","Mongolia"], a:2, fact:"It isn't one wall — it's many sections built over more than 1,000 years."},
-  {cat:"History", diff:"M", q:"Which of the ancient Seven Wonders is the only one still standing today?", opts:["The Hanging Gardens","The Colossus of Rhodes","The Great Pyramid of Giza","The Lighthouse of Alexandria"], a:2, fact:"It's also the oldest of the seven wonders by far."},
-  {cat:"History", diff:"H", q:"The Aztec capital, Tenochtitlan, was built on top of what?", opts:["A mountain","An island in a lake","A desert","A tall cliff"], a:1, fact:"It sat in the middle of a lake — today that spot is Mexico City."},
+  {cat:"History", diff:"M", q:"Which civilization built Machu Picchu high in the Andes mountains?", opts:["The Maya","The Inca","The Aztec","The Olmec"], a:1, fact:"The Inca built it around 1450 — with no wheels, no iron tools, and no written language."},
+  {cat:"History", diff:"E", q:"Hieroglyphics were a writing system used by which people?", opts:["Ancient Egyptians","Romans","Ancient Greeks","Vikings"], a:0, fact:"The Rosetta Stone finally let scholars crack the code of the symbols."},
+  {cat:"History", diff:"E", q:"In which country would you find the Great Wall?", opts:["India","China","Japan","Mongolia"], a:1, fact:"It isn't one wall — it's many sections built over more than 1,000 years."},
+  {cat:"History", diff:"M", q:"Which of the ancient Seven Wonders is the only one still standing today?", opts:["The Hanging Gardens","The Colossus of Rhodes","The Lighthouse of Alexandria","The Great Pyramid of Giza"], a:3, fact:"It's also the oldest of the seven wonders by far."},
+  {cat:"History", diff:"H", q:"The Aztec capital, Tenochtitlan, was built on top of what?", opts:["A desert","A mountain","An island in a lake","A tall cliff"], a:2, fact:"It sat in the middle of a lake — today that spot is Mexico City."},
 
   // MYTHOLOGY
-  {cat:"Mythology", diff:"E", q:"In Greek myth, who is the king of the gods?", opts:["Poseidon","Hades","Zeus","Apollo"], a:2, fact:"Zeus ruled the sky and hurled lightning bolts at anyone who annoyed him."},
-  {cat:"Mythology", diff:"M", q:"In Norse mythology, what is the name of Thor's hammer?", opts:["Gungnir","Mjölnir","Excalibur","Aegis"], a:1, fact:"Legend said only someone truly worthy could even lift it."},
+  {cat:"Mythology", diff:"E", q:"In Greek myth, who is the king of the gods?", opts:["Zeus","Apollo","Hades","Poseidon"], a:0, fact:"Zeus ruled the sky and hurled lightning bolts at anyone who annoyed him."},
+  {cat:"Mythology", diff:"M", q:"In Norse mythology, what is the name of Thor's hammer?", opts:["Mjölnir","Excalibur","Aegis","Gungnir"], a:0, fact:"Legend said only someone truly worthy could even lift it."},
   {cat:"Mythology", diff:"M", q:"Which three-headed dog guards the underworld in Greek myth?", opts:["Cerberus","The Hydra","Pegasus","The Minotaur"], a:0, fact:"Capturing Cerberus was the very last of Hercules' twelve labors."},
-  {cat:"Mythology", diff:"M", q:"Who flew too close to the Sun with wings made of wax and feathers?", opts:["Hermes","Icarus","Perseus","Jason"], a:1, fact:"The wax melted, the feathers fell out, and down he went into the sea."},
-  {cat:"Mythology", diff:"M", q:"A mythical creature that is half human and half horse is called a what?", opts:["Minotaur","Centaur","Satyr","Sphinx"], a:1, fact:"A satyr is the half-human, half-goat one — easy to mix up!"},
+  {cat:"Mythology", diff:"M", q:"Who flew too close to the Sun with wings made of wax and feathers?", opts:["Icarus","Jason","Hermes","Perseus"], a:0, fact:"The wax melted, the feathers fell out, and down he went into the sea."},
+  {cat:"Mythology", diff:"M", q:"A mythical creature that is half human and half horse is called a what?", opts:["Centaur","Sphinx","Satyr","Minotaur"], a:0, fact:"A satyr is the half-human, half-goat one — easy to mix up!"},
 
   // INVENTIONS & TECH
-  {cat:"Inventions", diff:"M", q:"What did Johannes Gutenberg invent around the year 1440?", opts:["The telescope","The printing press","The steam engine","The compass"], a:1, fact:"It made books cheap to copy and spread new ideas across Europe."},
-  {cat:"Inventions", diff:"E", q:'What does the "www" in a web address stand for?', opts:["World Web Wire","World Wide Web","Wide World Web","Web World Wide"], a:1, fact:"Tim Berners-Lee invented the World Wide Web back in 1989."},
-  {cat:"Inventions", diff:"M", q:"Which scientist is famous for describing the laws of gravity and motion?", opts:["Einstein","Newton","Galileo","Darwin"], a:1, fact:"The story goes that a falling apple gave Isaac Newton the idea."},
-  {cat:"Inventions", diff:"H", q:"Which early machine, designed by Charles Babbage, is seen as an ancestor of the computer?", opts:["The Analytical Engine","The Turing Machine","The Enigma","The Difference Loom"], a:0, fact:"Ada Lovelace wrote what's considered the first computer program for it — long before electricity!"},
-  {cat:"Inventions", diff:"E", q:"Before electric bulbs, what did people most often use to light a room at night?", opts:["Neon lights","Candles and oil lamps","LED strips","Flashlights"], a:1, fact:"Edison's practical light bulb didn't arrive until 1879."},
+  {cat:"Inventions", diff:"M", q:"What did Johannes Gutenberg invent around the year 1440?", opts:["The compass","The telescope","The printing press","The steam engine"], a:2, fact:"It made books cheap to copy and spread new ideas across Europe."},
+  {cat:"Inventions", diff:"E", q:'What does the "www" in a web address stand for?', opts:["Wide World Web","World Wide Web","Web World Wide","World Web Wire"], a:1, fact:"Tim Berners-Lee invented the World Wide Web back in 1989."},
+  {cat:"Inventions", diff:"M", q:"Which scientist is famous for describing the laws of gravity and motion?", opts:["Galileo","Einstein","Newton","Darwin"], a:2, fact:"The story goes that a falling apple gave Isaac Newton the idea."},
+  {cat:"Inventions", diff:"H", q:"Which early machine, designed by Charles Babbage, is seen as an ancestor of the computer?", opts:["The Difference Loom","The Enigma","The Turing Machine","The Analytical Engine"], a:3, fact:"Ada Lovelace wrote what's considered the first computer program for it — long before electricity!"},
+  {cat:"Inventions", diff:"E", q:"Before electric bulbs, what did people most often use to light a room at night?", opts:["LED strips","Candles and oil lamps","Flashlights","Neon lights"], a:1, fact:"Edison's practical light bulb didn't arrive until 1879."},
 
   // WORDS & LANGUAGE
-  {cat:"Words", diff:"M", q:"What do you call a word that reads the same forwards and backwards?", opts:["Synonym","Palindrome","Homonym","Anagram"], a:1, fact:'"Racecar," "level," and "kayak" are all palindromes.'},
-  {cat:"Words", diff:"H", q:'A word that imitates a sound — like "buzz" or "boom" — is called what?', opts:["Metaphor","Onomatopoeia","Simile","Alliteration"], a:1, fact:'"Sizzle," "splash," and "click" all do the same thing.'},
-  {cat:"Words", diff:"M", q:"Which language has the most native speakers in the world?", opts:["English","Spanish","Mandarin Chinese","Hindi"], a:2, fact:"English is spoken by more people overall, but Mandarin has the most people who grew up speaking it."},
-  {cat:"Words", diff:"E", q:"What is a baby kangaroo called?", opts:["A calf","A joey","A cub","A kit"], a:1, fact:"A newborn joey is about the size of a jellybean."},
+  {cat:"Words", diff:"M", q:"What do you call a word that reads the same forwards and backwards?", opts:["Anagram","Homonym","Palindrome","Synonym"], a:2, fact:'"Racecar," "level," and "kayak" are all palindromes.'},
+  {cat:"Words", diff:"H", q:'A word that imitates a sound — like "buzz" or "boom" — is called what?', opts:["Simile","Metaphor","Onomatopoeia","Alliteration"], a:2, fact:'"Sizzle," "splash," and "click" all do the same thing.'},
+  {cat:"Words", diff:"M", q:"Which language has the most native speakers in the world?", opts:["English","Hindi","Mandarin Chinese","Spanish"], a:2, fact:"English is spoken by more people overall, but Mandarin has the most people who grew up speaking it."},
+  {cat:"Words", diff:"E", q:"What is a baby kangaroo called?", opts:["A cub","A kit","A calf","A joey"], a:3, fact:"A newborn joey is about the size of a jellybean."},
   {cat:"Words", diff:"M", q:'A comparison using the words "like" or "as" is called what?', opts:["A metaphor","A simile","An idiom","A pun"], a:1, fact:'"Brave as a lion" is a simile; "he is a lion in battle" is a metaphor.'},
 
   // MATH & LOGIC
-  {cat:"Math & Logic", diff:"H", q:"Is the number zero even or odd?", opts:["Even","Odd","Neither","Both"], a:0, fact:"Zero divides by 2 with nothing left over, so it counts as even."},
-  {cat:"Math & Logic", diff:"M", q:"What is the only even prime number?", opts:["1","2","4","0"], a:1, fact:"Every other even number can be divided by 2, so 2 is the lone even prime."},
-  {cat:"Math & Logic", diff:"H", q:"What number comes next: 1, 1, 2, 3, 5, 8, ... ?", opts:["11","12","13","15"], a:2, fact:"It's the Fibonacci sequence — add the two numbers before it (5 + 8 = 13)."},
-  {cat:"Math & Logic", diff:"M", q:"The three angles inside any triangle always add up to how many degrees?", opts:["90°","180°","270°","360°"], a:1, fact:"It's true for every flat triangle, whether it's tiny or huge."},
-  {cat:"Math & Logic", diff:"M", q:'In the numbers 4, 7, 7, 9, what is the "mode"?', opts:["4","7","9","6.75"], a:1, fact:"The mode is the value that shows up most often — here, 7 appears twice."},
+  {cat:"Math & Logic", diff:"H", q:"Is the number zero even or odd?", opts:["Odd","Both","Neither","Even"], a:3, fact:"Zero divides by 2 with nothing left over, so it counts as even."},
+  {cat:"Math & Logic", diff:"M", q:"What is the only even prime number?", opts:["2","1","0","4"], a:0, fact:"Every other even number can be divided by 2, so 2 is the lone even prime."},
+  {cat:"Math & Logic", diff:"H", q:"What number comes next: 1, 1, 2, 3, 5, 8, ... ?", opts:["12","13","15","11"], a:1, fact:"It's the Fibonacci sequence — add the two numbers before it (5 + 8 = 13)."},
+  {cat:"Math & Logic", diff:"M", q:"The three angles inside any triangle always add up to how many degrees?", opts:["180°","270°","360°","90°"], a:0, fact:"It's true for every flat triangle, whether it's tiny or huge."},
+  {cat:"Math & Logic", diff:"M", q:'In the numbers 4, 7, 7, 9, what is the "mode"?', opts:["6.75","4","7","9"], a:2, fact:"The mode is the value that shows up most often — here, 7 appears twice."},
 
   // ART, MUSIC & CULTURE
-  {cat:"Art & Music", diff:"E", q:"Who painted the Mona Lisa?", opts:["Michelangelo","Leonardo da Vinci","Picasso","Raphael"], a:1, fact:"Da Vinci carried it around for years and never declared it finished."},
-  {cat:"Art & Music", diff:"M", q:"How many keys does a standard full-size piano have?", opts:["66","76","88","100"], a:2, fact:"That's 52 white keys and 36 black ones."},
-  {cat:"Art & Music", diff:"M", q:"What are the three primary colors of paint?", opts:["Red, green, blue","Red, yellow, blue","Orange, green, purple","Black, white, gray"], a:1, fact:"Mixing pairs of these makes the secondary colors: orange, green, and purple."},
-  {cat:"Art & Music", diff:"M", q:"Which of these instruments belongs to the brass family?", opts:["Violin","Trumpet","Flute","Piano"], a:1, fact:"Brass players make sound by buzzing their lips, not by blowing over a reed."},
+  {cat:"Art & Music", diff:"E", q:"Who painted the Mona Lisa?", opts:["Picasso","Michelangelo","Raphael","Leonardo da Vinci"], a:3, fact:"Da Vinci carried it around for years and never declared it finished."},
+  {cat:"Art & Music", diff:"M", q:"How many keys does a standard full-size piano have?", opts:["76","66","100","88"], a:3, fact:"That's 52 white keys and 36 black ones."},
+  {cat:"Art & Music", diff:"M", q:"What are the three primary colors of paint?", opts:["Orange, green, purple","Red, yellow, blue","Black, white, gray","Red, green, blue"], a:1, fact:"Mixing pairs of these makes the secondary colors: orange, green, and purple."},
+  {cat:"Art & Music", diff:"M", q:"Which of these instruments belongs to the brass family?", opts:["Flute","Violin","Piano","Trumpet"], a:3, fact:"Brass players make sound by buzzing their lips, not by blowing over a reed."},
 
   // FOOD AROUND THE WORLD
-  {cat:"Food", diff:"M", q:"Chocolate is made from the seeds of which plant?", opts:["Coffee","Cacao","Vanilla","Sugarcane"], a:1, fact:"The Maya and Aztecs drank chocolate as a bitter, spicy beverage."},
-  {cat:"Food", diff:"H", q:"Which spice is the most expensive in the world by weight?", opts:["Cinnamon","Saffron","Pepper","Nutmeg"], a:1, fact:"It's hand-picked from crocus flowers — it takes thousands of flowers to make one ounce."},
-  {cat:"Food", diff:"E", q:"Sushi originally comes from which country?", opts:["China","Korea","Japan","Thailand"], a:2, fact:"Early sushi was actually a clever way to keep fish from spoiling using rice."},
+  {cat:"Food", diff:"M", q:"Chocolate is made from the seeds of which plant?", opts:["Vanilla","Sugarcane","Cacao","Coffee"], a:2, fact:"The Maya and Aztecs drank chocolate as a bitter, spicy beverage."},
+  {cat:"Food", diff:"H", q:"Which spice is the most expensive in the world by weight?", opts:["Nutmeg","Pepper","Saffron","Cinnamon"], a:2, fact:"It's hand-picked from crocus flowers — it takes thousands of flowers to make one ounce."},
+  {cat:"Food", diff:"E", q:"Sushi originally comes from which country?", opts:["Japan","Korea","Thailand","China"], a:0, fact:"Early sushi was actually a clever way to keep fish from spoiling using rice."},
 
   // SPORTS & GAMES
-  {cat:"Sports", diff:"M", q:"In which country did the ancient Olympic Games begin?", opts:["Italy","Greece","Egypt","France"], a:1, fact:"They were held in Olympia, Greece, starting around 776 BC."},
-  {cat:"Sports", diff:"E", q:"How many rings are on the Olympic flag?", opts:["Four","Five","Six","Seven"], a:1, fact:"The five linked rings stand for five inhabited continents coming together."},
-  {cat:"Sports", diff:"M", q:'Which sport uses a "shuttlecock"?', opts:["Tennis","Badminton","Squash","Cricket"], a:1, fact:"A smashed shuttlecock can fly off the racket at over 200 mph."},
+  {cat:"Sports", diff:"M", q:"In which country did the ancient Olympic Games begin?", opts:["Italy","France","Greece","Egypt"], a:2, fact:"They were held in Olympia, Greece, starting around 776 BC."},
+  {cat:"Sports", diff:"E", q:"How many rings are on the Olympic flag?", opts:["Five","Six","Seven","Four"], a:0, fact:"The five linked rings stand for five inhabited continents coming together."},
+  {cat:"Sports", diff:"M", q:'Which sport uses a "shuttlecock"?', opts:["Badminton","Tennis","Squash","Cricket"], a:0, fact:"A smashed shuttlecock can fly off the racket at over 200 mph."},
 
   // WEIRD & FUN FACTS
-  {cat:"Weird & True", diff:"H", q:"Which food can last for thousands of years without spoiling?", opts:["Rice","Honey","Salt","Bread"], a:1, fact:"Edible honey has been found sealed inside ancient Egyptian tombs."},
-  {cat:"Weird & True", diff:"M", q:"What is the tallest building in the world?", opts:["Shanghai Tower","Burj Khalifa","Empire State Building","Eiffel Tower"], a:1, fact:"The Burj Khalifa in Dubai stands about 828 meters tall — over half a mile."},
-  {cat:"Weird & True", diff:"M", q:"In a storm, why do you usually see lightning before you hear thunder?", opts:["Light travels faster than sound","Thunder is quieter","Lightning is closer","Your eyes are faster than your ears"], a:0, fact:"Count the seconds between the flash and the boom to estimate how far away the storm is."},
-  {cat:"Weird & True", diff:"E", q:"What gas do plants pull from the air to make their food?", opts:["Oxygen","Carbon dioxide","Nitrogen","Helium"], a:1, fact:"They breathe in carbon dioxide and give off oxygen as a leftover — handy for us!"},
-  {cat:"Weird & True", diff:"M", q:"Which of these is NOT a state of matter?", opts:["Solid","Liquid","Gas","Powder"], a:3, fact:"Powder is just a solid broken into tiny bits — the real fourth state is plasma."},
+  {cat:"Weird & True", diff:"H", q:"Which food can last for thousands of years without spoiling?", opts:["Bread","Salt","Rice","Honey"], a:3, fact:"Edible honey has been found sealed inside ancient Egyptian tombs."},
+  {cat:"Weird & True", diff:"M", q:"What is the tallest building in the world?", opts:["Eiffel Tower","Shanghai Tower","Empire State Building","Burj Khalifa"], a:3, fact:"The Burj Khalifa in Dubai stands about 828 meters tall — over half a mile."},
+  {cat:"Weird & True", diff:"M", q:"In a storm, why do you usually see lightning before you hear thunder?", opts:["Light travels faster than sound","Lightning is closer","Your eyes are faster than your ears","Thunder is quieter"], a:0, fact:"Count the seconds between the flash and the boom to estimate how far away the storm is."},
+  {cat:"Weird & True", diff:"E", q:"What gas do plants pull from the air to make their food?", opts:["Oxygen","Nitrogen","Helium","Carbon dioxide"], a:3, fact:"They breathe in carbon dioxide and give off oxygen as a leftover — handy for us!"},
+  {cat:"Weird & True", diff:"M", q:"Which of these is NOT a state of matter?", opts:["Powder","Solid","Gas","Liquid"], a:0, fact:"Powder is just a solid broken into tiny bits — the real fourth state is plasma."},
 
   // DINOSAURS & PREHISTORIC LIFE
-  {cat:"Dinosaurs", diff:"M", q:"Which lived on Earth first — Stegosaurus or Tyrannosaurus rex?", opts:["Stegosaurus","Tyrannosaurus rex","They lived at the same time","Neither was a dinosaur"], a:0, fact:"Stegosaurus is so ancient that T. rex actually lived closer in time to us than to Stegosaurus!"},
-  {cat:"Dinosaurs", diff:"E", q:"Which dinosaur had three horns and a large bony frill behind its head?", opts:["Triceratops","Velociraptor","Brachiosaurus","Ankylosaurus"], a:0, fact:"The name 'Triceratops' actually means 'three-horned face.'"},
-  {cat:"Dinosaurs", diff:"M", q:"Most scientists think the dinosaurs died out after what struck Earth about 66 million years ago?", opts:["A giant asteroid","A huge iceberg","A swarm of insects","A solar flare"], a:0, fact:"A city-sized asteroid hit near today's Mexico and changed the climate across the whole planet."},
-  {cat:"Dinosaurs", diff:"E", q:"The woolly mammoth was a furry, ice-age cousin of which animal alive today?", opts:["The rhino","The elephant","The hippo","The bear"], a:1, fact:"Mammoths had thick fur and long curved tusks to survive the freezing ice age."},
-  {cat:"Dinosaurs", diff:"H", q:"Roughly how long ago did the last non-bird dinosaurs disappear?", opts:["6,000 years ago","About 66 million years ago","About 500 million years ago","About 10,000 years ago"], a:1, fact:"Birds are actually living dinosaurs — so in a way, dinosaurs never fully vanished!"},
+  {cat:"Dinosaurs", diff:"M", q:"Which lived on Earth first — Stegosaurus or Tyrannosaurus rex?", opts:["Tyrannosaurus rex","Neither was a dinosaur","They lived at the same time","Stegosaurus"], a:3, fact:"Stegosaurus is so ancient that T. rex actually lived closer in time to us than to Stegosaurus!"},
+  {cat:"Dinosaurs", diff:"E", q:"Which dinosaur had three horns and a large bony frill behind its head?", opts:["Brachiosaurus","Velociraptor","Triceratops","Ankylosaurus"], a:2, fact:"The name 'Triceratops' actually means 'three-horned face.'"},
+  {cat:"Dinosaurs", diff:"M", q:"Most scientists think the dinosaurs died out after what struck Earth about 66 million years ago?", opts:["A swarm of insects","A huge iceberg","A giant asteroid","A solar flare"], a:2, fact:"A city-sized asteroid hit near today's Mexico and changed the climate across the whole planet."},
+  {cat:"Dinosaurs", diff:"E", q:"The woolly mammoth was a furry, ice-age cousin of which animal alive today?", opts:["The bear","The hippo","The elephant","The rhino"], a:2, fact:"Mammoths had thick fur and long curved tusks to survive the freezing ice age."},
+  {cat:"Dinosaurs", diff:"H", q:"Roughly how long ago did the last non-bird dinosaurs disappear?", opts:["About 66 million years ago","6,000 years ago","About 500 million years ago","About 10,000 years ago"], a:0, fact:"Birds are actually living dinosaurs — so in a way, dinosaurs never fully vanished!"},
 
   // OCEANS & MARINE LIFE
-  {cat:"Oceans", diff:"E", q:"What mainly causes the ocean's tides to rise and fall each day?", opts:["The wind","The Moon's gravity","Fish swimming","Heat from the Earth"], a:1, fact:"The Moon's gravity tugs on the oceans, pulling the water into high and low tides."},
-  {cat:"Oceans", diff:"M", q:"The deepest known place in all the oceans is which trench?", opts:["The Mariana Trench","The Atlantic Trench","The Sahara Trench","The Caribbean Trench"], a:0, fact:"It's so deep that Mount Everest could sink inside it and still be underwater."},
+  {cat:"Oceans", diff:"E", q:"What mainly causes the ocean's tides to rise and fall each day?", opts:["Fish swimming","Heat from the Earth","The wind","The Moon's gravity"], a:3, fact:"The Moon's gravity tugs on the oceans, pulling the water into high and low tides."},
+  {cat:"Oceans", diff:"M", q:"The deepest known place in all the oceans is which trench?", opts:["The Sahara Trench","The Caribbean Trench","The Mariana Trench","The Atlantic Trench"], a:2, fact:"It's so deep that Mount Everest could sink inside it and still be underwater."},
   {cat:"Oceans", diff:"M", q:"What is a coral reef actually built from?", opts:["Colorful rocks","Tiny living animals","Underwater plants","Hardened sand"], a:1, fact:"Coral is made by tiny animals called polyps; Australia's Great Barrier Reef is the largest living structure on Earth."},
-  {cat:"Oceans", diff:"M", q:"Which deep-sea fish dangles a glowing lure to attract prey in the dark?", opts:["Clownfish","Anglerfish","Pufferfish","Swordfish"], a:1, fact:"No sunlight reaches the deep sea, so the anglerfish makes its own light to hunt."},
-  {cat:"Oceans", diff:"H", q:"The pitch-black deep ocean zone where no sunlight reaches is sometimes called the ___ zone.", opts:["sunlight","midnight","rainbow","surface"], a:1, fact:"Below about 1,000 meters it's completely dark all the time — the midnight zone."},
+  {cat:"Oceans", diff:"M", q:"Which deep-sea fish dangles a glowing lure to attract prey in the dark?", opts:["Swordfish","Anglerfish","Pufferfish","Clownfish"], a:1, fact:"No sunlight reaches the deep sea, so the anglerfish makes its own light to hunt."},
+  {cat:"Oceans", diff:"H", q:"The pitch-black deep ocean zone where no sunlight reaches is sometimes called the ___ zone.", opts:["midnight","surface","rainbow","sunlight"], a:0, fact:"Below about 1,000 meters it's completely dark all the time — the midnight zone."},
 
   // EARTH'S FORCES — GEOLOGY & WEATHER
-  {cat:"Earth & Weather", diff:"M", q:"Earth's hard outer shell is cracked into giant moving pieces called what?", opts:["Tectonic plates","Magma blocks","Crust cubes","Lava sheets"], a:0, fact:"Where these slowly-moving plates meet, you get earthquakes and volcanoes."},
-  {cat:"Earth & Weather", diff:"E", q:"What do we call the hot melted rock once it erupts out of a volcano?", opts:["Lava","Mud","Steam","Coal"], a:0, fact:"Underground it's called magma; the moment it pours out, it's called lava."},
-  {cat:"Earth & Weather", diff:"M", q:"A huge spinning storm with a calm 'eye' in the middle, formed over warm oceans, is a ___.", opts:["tornado","hurricane","blizzard","earthquake"], a:1, fact:"The very same kind of storm is called a typhoon in other parts of the world."},
-  {cat:"Earth & Weather", diff:"M", q:"Which instrument measures the strength of an earthquake?", opts:["A thermometer","A seismometer","A barometer","A telescope"], a:1, fact:"A seismometer senses the shaking waves that ripple through the ground."},
-  {cat:"Earth & Weather", diff:"H", q:"Which type of cloud is the tall, towering one that brings thunderstorms?", opts:["Cirrus","Cumulonimbus","Stratus","Fog"], a:1, fact:"A cumulonimbus cloud can pile up taller than Mount Everest, packed with lightning and hail."},
+  {cat:"Earth & Weather", diff:"M", q:"Earth's hard outer shell is cracked into giant moving pieces called what?", opts:["Lava sheets","Tectonic plates","Magma blocks","Crust cubes"], a:1, fact:"Where these slowly-moving plates meet, you get earthquakes and volcanoes."},
+  {cat:"Earth & Weather", diff:"E", q:"What do we call the hot melted rock once it erupts out of a volcano?", opts:["Lava","Coal","Steam","Mud"], a:0, fact:"Underground it's called magma; the moment it pours out, it's called lava."},
+  {cat:"Earth & Weather", diff:"M", q:"A huge spinning storm with a calm 'eye' in the middle, formed over warm oceans, is a ___.", opts:["hurricane","blizzard","tornado","earthquake"], a:0, fact:"The very same kind of storm is called a typhoon in other parts of the world."},
+  {cat:"Earth & Weather", diff:"M", q:"Which instrument measures the strength of an earthquake?", opts:["A barometer","A telescope","A seismometer","A thermometer"], a:2, fact:"A seismometer senses the shaking waves that ripple through the ground."},
+  {cat:"Earth & Weather", diff:"H", q:"Which type of cloud is the tall, towering one that brings thunderstorms?", opts:["Stratus","Fog","Cirrus","Cumulonimbus"], a:3, fact:"A cumulonimbus cloud can pile up taller than Mount Everest, packed with lightning and hail."},
 
   // PLANTS & TREES
-  {cat:"Plants & Trees", diff:"E", q:"Which part of a plant usually soaks up water and anchors it in the ground?", opts:["The roots","The flower","The leaves","The fruit"], a:0, fact:"Roots drink up water and minerals from the soil and hold the plant steady."},
-  {cat:"Plants & Trees", diff:"M", q:"The tallest living trees in the world are which kind?", opts:["Oak trees","Coast redwoods","Palm trees","Pine trees"], a:1, fact:"A redwood named Hyperion in California is about 380 feet tall — taller than the Statue of Liberty."},
-  {cat:"Plants & Trees", diff:"M", q:"The giant 'corpse flower' is famous for smelling like what, to attract flies?", opts:["Roses","Rotting meat","Fresh bread","Chocolate"], a:1, fact:"Its disgusting stink fools flies into visiting and pollinating it."},
-  {cat:"Plants & Trees", diff:"M", q:"How can you estimate the age of a tree that's been cut down?", opts:["By counting its rings","By weighing it","By measuring its leaves","By its color"], a:0, fact:"A tree usually adds one ring each year, so the rings count up its age."},
-  {cat:"Plants & Trees", diff:"M", q:"What makes the Venus flytrap so unusual?", opts:["It glows at night","It catches and eats insects","It can walk","It grows underwater"], a:1, fact:"It snaps shut on bugs to get nutrients that its poor, boggy soil can't provide."},
+  {cat:"Plants & Trees", diff:"E", q:"Which part of a plant usually soaks up water and anchors it in the ground?", opts:["The fruit","The leaves","The flower","The roots"], a:3, fact:"Roots drink up water and minerals from the soil and hold the plant steady."},
+  {cat:"Plants & Trees", diff:"M", q:"The tallest living trees in the world are which kind?", opts:["Oak trees","Coast redwoods","Pine trees","Palm trees"], a:1, fact:"A redwood named Hyperion in California is about 380 feet tall — taller than the Statue of Liberty."},
+  {cat:"Plants & Trees", diff:"M", q:"The giant 'corpse flower' is famous for smelling like what, to attract flies?", opts:["Chocolate","Fresh bread","Roses","Rotting meat"], a:3, fact:"Its disgusting stink fools flies into visiting and pollinating it."},
+  {cat:"Plants & Trees", diff:"M", q:"How can you estimate the age of a tree that's been cut down?", opts:["By measuring its leaves","By its color","By counting its rings","By weighing it"], a:2, fact:"A tree usually adds one ring each year, so the rings count up its age."},
+  {cat:"Plants & Trees", diff:"M", q:"What makes the Venus flytrap so unusual?", opts:["It grows underwater","It glows at night","It can walk","It catches and eats insects"], a:3, fact:"It snaps shut on bugs to get nutrients that its poor, boggy soil can't provide."},
 
   // MONEY & ECONOMIES
-  {cat:"Money & Trade", diff:"E", q:"What is the name of the money used in Japan?", opts:["The yuan","The yen","The won","The rupee"], a:1, fact:"China uses the yuan, Korea the won, and India the rupee — easy to mix up!"},
-  {cat:"Money & Trade", diff:"M", q:"Many countries across Europe share one common currency called the ___.", opts:["dollar","euro","pound","franc"], a:1, fact:"More than 20 European countries use the euro, though the UK kept its own pound."},
-  {cat:"Money & Trade", diff:"M", q:"Before money was invented, people mostly traded by doing what?", opts:["Bartering — swapping goods directly","Using credit cards","Mailing checks","Using gold coins only"], a:0, fact:"Bartering means trading things straight across — like swapping a chicken for a loaf of bread."},
-  {cat:"Money & Trade", diff:"E", q:"Which money is used in the United Kingdom?", opts:["The euro","The pound","The dollar","The peso"], a:1, fact:"It's called the pound sterling, one of the oldest currencies still used today."},
-  {cat:"Money & Trade", diff:"H", q:"When a country sells its extra goods to other countries, that's called ___.", opts:["importing","exporting","bartering","saving"], a:1, fact:"Exporting is selling abroad; importing is buying from other countries."},
+  {cat:"Money & Trade", diff:"E", q:"What is the name of the money used in Japan?", opts:["The yuan","The yen","The rupee","The won"], a:1, fact:"China uses the yuan, Korea the won, and India the rupee — easy to mix up!"},
+  {cat:"Money & Trade", diff:"M", q:"Many countries across Europe share one common currency called the ___.", opts:["euro","dollar","franc","pound"], a:0, fact:"More than 20 European countries use the euro, though the UK kept its own pound."},
+  {cat:"Money & Trade", diff:"M", q:"Before money was invented, people mostly traded by doing what?", opts:["Bartering — swapping goods directly","Using credit cards","Using gold coins only","Mailing checks"], a:0, fact:"Bartering means trading things straight across — like swapping a chicken for a loaf of bread."},
+  {cat:"Money & Trade", diff:"E", q:"Which money is used in the United Kingdom?", opts:["The pound","The dollar","The peso","The euro"], a:0, fact:"It's called the pound sterling, one of the oldest currencies still used today."},
+  {cat:"Money & Trade", diff:"H", q:"When a country sells its extra goods to other countries, that's called ___.", opts:["saving","importing","exporting","bartering"], a:2, fact:"Exporting is selling abroad; importing is buying from other countries."},
 
   // FLAGS & COUNTRY SYMBOLS
-  {cat:"Flags & Symbols", diff:"E", q:"Which country's flag is a single red circle on a white background, standing for the sun?", opts:["China","Japan","South Korea","Turkey"], a:1, fact:"Japan is nicknamed 'the Land of the Rising Sun.'"},
-  {cat:"Flags & Symbols", diff:"E", q:"A single red maple leaf sits in the middle of which country's flag?", opts:["Canada","Norway","Switzerland","Brazil"], a:0, fact:"The maple leaf is Canada's national symbol."},
-  {cat:"Flags & Symbols", diff:"M", q:"On the flag of the United States, what do the 50 stars represent?", opts:["50 presidents","50 states","50 wars","50 years"], a:1, fact:"The 13 stripes stand for the original 13 colonies."},
-  {cat:"Flags & Symbols", diff:"M", q:"Which flightless bird is a national symbol of New Zealand — and a nickname for its people?", opts:["The emu","The kiwi","The ostrich","The penguin"], a:1, fact:"New Zealanders are often affectionately called 'Kiwis.'"},
-  {cat:"Flags & Symbols", diff:"H", q:"A special song that represents a country, often played when its athletes win gold, is its national ___.", opts:["motto","anthem","emblem","pledge"], a:1, fact:"You'll hear a country's anthem on the medal podium at the Olympics."},
+  {cat:"Flags & Symbols", diff:"E", q:"Which country's flag is a single red circle on a white background, standing for the sun?", opts:["South Korea","Japan","Turkey","China"], a:1, fact:"Japan is nicknamed 'the Land of the Rising Sun.'"},
+  {cat:"Flags & Symbols", diff:"E", q:"A single red maple leaf sits in the middle of which country's flag?", opts:["Norway","Switzerland","Canada","Brazil"], a:2, fact:"The maple leaf is Canada's national symbol."},
+  {cat:"Flags & Symbols", diff:"M", q:"On the flag of the United States, what do the 50 stars represent?", opts:["50 wars","50 states","50 years","50 presidents"], a:1, fact:"The 13 stripes stand for the original 13 colonies."},
+  {cat:"Flags & Symbols", diff:"M", q:"Which flightless bird is a national symbol of New Zealand — and a nickname for its people?", opts:["The kiwi","The emu","The ostrich","The penguin"], a:0, fact:"New Zealanders are often affectionately called 'Kiwis.'"},
+  {cat:"Flags & Symbols", diff:"H", q:"A special song that represents a country, often played when its athletes win gold, is its national ___.", opts:["emblem","anthem","motto","pledge"], a:1, fact:"You'll hear a country's anthem on the medal podium at the Olympics."},
 
   // EXPLORERS & GREAT JOURNEYS
-  {cat:"Explorers", diff:"M", q:"Whose expedition was the first to sail all the way around the world, even though he died partway through?", opts:["Christopher Columbus","Ferdinand Magellan","Marco Polo","Captain Cook"], a:1, fact:"Magellan was killed during the voyage, but his crew completed the first trip around the globe."},
-  {cat:"Explorers", diff:"M", q:"Marco Polo is famous for his long overland journey from Europe to which country?", opts:["Australia","China","Brazil","Egypt"], a:1, fact:"He traveled the Silk Road and later wrote a famous book about his years in China."},
-  {cat:"Explorers", diff:"H", q:"Who led the first team to reach the South Pole, back in 1911?", opts:["Roald Amundsen","Neil Armstrong","Edmund Hillary","Christopher Columbus"], a:0, fact:"Norwegian explorer Roald Amundsen beat a rival British team to the Pole by about a month."},
-  {cat:"Explorers", diff:"M", q:"Who were the first two people to reach the very top of Mount Everest, in 1953?", opts:["Hillary and Tenzing","Lewis and Clark","Armstrong and Aldrin","Scott and Shackleton"], a:0, fact:"Edmund Hillary and Tenzing Norgay stood together on the world's highest peak."},
-  {cat:"Explorers", diff:"E", q:"Who was the first person to walk on the Moon, in 1969?", opts:["Buzz Aldrin","Yuri Gagarin","Neil Armstrong","John Glenn"], a:2, fact:"Neil Armstrong stepped down first; Buzz Aldrin followed about twenty minutes later."},
+  {cat:"Explorers", diff:"M", q:"Whose expedition was the first to sail all the way around the world, even though he died partway through?", opts:["Marco Polo","Captain Cook","Christopher Columbus","Ferdinand Magellan"], a:3, fact:"Magellan was killed during the voyage, but his crew completed the first trip around the globe."},
+  {cat:"Explorers", diff:"M", q:"Marco Polo is famous for his long overland journey from Europe to which country?", opts:["Brazil","China","Egypt","Australia"], a:1, fact:"He traveled the Silk Road and later wrote a famous book about his years in China."},
+  {cat:"Explorers", diff:"H", q:"Who led the first team to reach the South Pole, back in 1911?", opts:["Edmund Hillary","Neil Armstrong","Christopher Columbus","Roald Amundsen"], a:3, fact:"Norwegian explorer Roald Amundsen beat a rival British team to the Pole by about a month."},
+  {cat:"Explorers", diff:"M", q:"Who were the first two people to reach the very top of Mount Everest, in 1953?", opts:["Armstrong and Aldrin","Lewis and Clark","Scott and Shackleton","Hillary and Tenzing"], a:3, fact:"Edmund Hillary and Tenzing Norgay stood together on the world's highest peak."},
+  {cat:"Explorers", diff:"E", q:"Who was the first person to walk on the Moon, in 1969?", opts:["John Glenn","Neil Armstrong","Buzz Aldrin","Yuri Gagarin"], a:1, fact:"Neil Armstrong stepped down first; Buzz Aldrin followed about twenty minutes later."},
 
   // SIMPLE MACHINES & HOW GADGETS WORK
-  {cat:"How Things Work", diff:"E", q:"A seesaw on a playground is an example of which simple machine?", opts:["A lever","A pulley","A screw","A wedge"], a:0, fact:"A lever balances on a pivot point called a fulcrum to lift or move things."},
-  {cat:"How Things Work", diff:"M", q:"Which simple machine is basically a ramp that helps move things up to a higher place?", opts:["A pulley","An inclined plane","A wheel and axle","A screw"], a:1, fact:"A ramp lets you raise a heavy load using less force, just over a longer distance."},
-  {cat:"How Things Work", diff:"M", q:"What flows through the wires in your home to power your lights and gadgets?", opts:["Water","Electricity","Air","Sound"], a:1, fact:"Electricity is a flow of tiny charged particles called electrons."},
-  {cat:"How Things Work", diff:"M", q:"A magnet has two poles. If you push two of the SAME pole together, they will ___.", opts:["stick tightly together","push each other away","vanish","turn to liquid"], a:1, fact:"Opposite poles attract, but two like poles repel — they push apart."},
-  {cat:"How Things Work", diff:"H", q:"Which of these is NOT one of the six simple machines?", opts:["Lever","Pulley","Engine","Wedge"], a:2, fact:"The six are the lever, wheel and axle, pulley, inclined plane, wedge, and screw — an engine is a complex machine made of many parts."},
+  {cat:"How Things Work", diff:"E", q:"A seesaw on a playground is an example of which simple machine?", opts:["A lever","A screw","A pulley","A wedge"], a:0, fact:"A lever balances on a pivot point called a fulcrum to lift or move things."},
+  {cat:"How Things Work", diff:"M", q:"Which simple machine is basically a ramp that helps move things up to a higher place?", opts:["A wheel and axle","An inclined plane","A pulley","A screw"], a:1, fact:"A ramp lets you raise a heavy load using less force, just over a longer distance."},
+  {cat:"How Things Work", diff:"M", q:"What flows through the wires in your home to power your lights and gadgets?", opts:["Air","Water","Sound","Electricity"], a:3, fact:"Electricity is a flow of tiny charged particles called electrons."},
+  {cat:"How Things Work", diff:"M", q:"A magnet has two poles. If you push two of the SAME pole together, they will ___.", opts:["stick tightly together","turn to liquid","vanish","push each other away"], a:3, fact:"Opposite poles attract, but two like poles repel — they push apart."},
+  {cat:"How Things Work", diff:"H", q:"Which of these is NOT one of the six simple machines?", opts:["Wedge","Lever","Engine","Pulley"], a:2, fact:"The six are the lever, wheel and axle, pulley, inclined plane, wedge, and screw — an engine is a complex machine made of many parts."},
 
   // WORLD LANGUAGES & WRITING
-  {cat:"Languages & Codes", diff:"E", q:"'Hola' is a way to say hello in which language?", opts:["French","Spanish","German","Italian"], a:1, fact:"In French you'd say 'bonjour,' and in Italian 'ciao.'"},
-  {cat:"Languages & Codes", diff:"M", q:"Which writing system uses raised dots that people read by touch with their fingertips?", opts:["Morse code","Braille","Hieroglyphics","Sign language"], a:1, fact:"Braille was created by Louis Braille, who was blind himself, when he was still a teenager."},
-  {cat:"Languages & Codes", diff:"M", q:"Morse code sends messages using combinations of what?", opts:["Colors","Dots and dashes","Numbers only","Hand claps"], a:1, fact:"The famous emergency signal SOS is three dots, three dashes, three dots."},
-  {cat:"Languages & Codes", diff:"M", q:"Instead of an alphabet, written Chinese uses thousands of symbols called what?", opts:["Letters","Characters","Numerals","Emojis"], a:1, fact:"A single character can stand for a whole word or idea."},
-  {cat:"Languages & Codes", diff:"H", q:"Words like 'safari' and 'ketchup' are examples of words that English ___ from other languages.", opts:["invented","borrowed","banned","translated"], a:1, fact:"English has borrowed thousands of words — 'safari' comes from Swahili and means 'journey.'"},
+  {cat:"Languages & Codes", diff:"E", q:"'Hola' is a way to say hello in which language?", opts:["Spanish","French","German","Italian"], a:0, fact:"In French you'd say 'bonjour,' and in Italian 'ciao.'"},
+  {cat:"Languages & Codes", diff:"M", q:"Which writing system uses raised dots that people read by touch with their fingertips?", opts:["Sign language","Hieroglyphics","Braille","Morse code"], a:2, fact:"Braille was created by Louis Braille, who was blind himself, when he was still a teenager."},
+  {cat:"Languages & Codes", diff:"M", q:"Morse code sends messages using combinations of what?", opts:["Hand claps","Colors","Numbers only","Dots and dashes"], a:3, fact:"The famous emergency signal SOS is three dots, three dashes, three dots."},
+  {cat:"Languages & Codes", diff:"M", q:"Instead of an alphabet, written Chinese uses thousands of symbols called what?", opts:["Letters","Numerals","Emojis","Characters"], a:3, fact:"A single character can stand for a whole word or idea."},
+  {cat:"Languages & Codes", diff:"H", q:"Words like 'safari' and 'ketchup' are examples of words that English ___ from other languages.", opts:["invented","borrowed","translated","banned"], a:1, fact:"English has borrowed thousands of words — 'safari' comes from Swahili and means 'journey.'"},
 
   // FESTIVALS & TRADITIONS AROUND THE WORLD
-  {cat:"Festivals", diff:"E", q:"Diwali, the 'festival of lights,' is an important celebration in which country?", opts:["India","Japan","Egypt","Norway"], a:0, fact:"People light rows of little oil lamps called diyas to celebrate."},
-  {cat:"Festivals", diff:"M", q:"The 'Day of the Dead' (Día de los Muertos), when families honor relatives who have passed away, comes from which country?", opts:["Spain","Mexico","Italy","Greece"], a:1, fact:"Families build colorful altars with marigold flowers, photos, and favorite foods."},
-  {cat:"Festivals", diff:"M", q:"Lunar New Year is often celebrated with the color red and which kind of parade?", opts:["A dragon or lion dance","A reindeer parade","An elephant march","A penguin walk"], a:0, fact:"The dragon and lion dances are believed to scare off bad luck and welcome a good year."},
-  {cat:"Festivals", diff:"M", q:"Carnival, famous for giant parades, music, and dancing, is most famously celebrated in which country?", opts:["Brazil","Canada","India","Russia"], a:0, fact:"Rio de Janeiro in Brazil throws one of the biggest Carnival celebrations on Earth."},
-  {cat:"Festivals", diff:"M", q:"In the Lunar New Year tradition, each year in a repeating 12-year cycle is named after a what?", opts:["Color","Animal","Planet","Number"], a:1, fact:"The zodiac animals include the rat, ox, tiger, rabbit, dragon, snake, and more."},
+  {cat:"Festivals", diff:"E", q:"Diwali, the 'festival of lights,' is an important celebration in which country?", opts:["India","Egypt","Norway","Japan"], a:0, fact:"People light rows of little oil lamps called diyas to celebrate."},
+  {cat:"Festivals", diff:"M", q:"The 'Day of the Dead' (Día de los Muertos), when families honor relatives who have passed away, comes from which country?", opts:["Greece","Spain","Mexico","Italy"], a:2, fact:"Families build colorful altars with marigold flowers, photos, and favorite foods."},
+  {cat:"Festivals", diff:"M", q:"Lunar New Year is often celebrated with the color red and which kind of parade?", opts:["An elephant march","A dragon or lion dance","A penguin walk","A reindeer parade"], a:1, fact:"The dragon and lion dances are believed to scare off bad luck and welcome a good year."},
+  {cat:"Festivals", diff:"M", q:"Carnival, famous for giant parades, music, and dancing, is most famously celebrated in which country?", opts:["Canada","Brazil","India","Russia"], a:1, fact:"Rio de Janeiro in Brazil throws one of the biggest Carnival celebrations on Earth."},
+  {cat:"Festivals", diff:"M", q:"In the Lunar New Year tradition, each year in a repeating 12-year cycle is named after a what?", opts:["Number","Animal","Planet","Color"], a:1, fact:"The zodiac animals include the rat, ox, tiger, rabbit, dragon, snake, and more."},
 ];
 
 /* Trickier questions saved for the Final round (kept out of the main deck). */
 const FINAL_QUESTIONS = [
-  {cat:"World Geography", q:"Which country has the most pyramids in the world?", opts:["Egypt","Sudan","Mexico","Peru"], a:1, fact:"Sudan has more than 200 pyramids — far more than Egypt — built long ago by the kingdom of Kush."},
-  {cat:"Planet Earth", q:"Which is the only continent that lies in all four hemispheres — north, south, east, and west?", opts:["Asia","Africa","South America","Antarctica"], a:1, fact:"The equator and the prime meridian both cross Africa, so it sits in all four hemispheres at once."},
-  {cat:"Wild Nature", q:"Bananas are very slightly radioactive because they're rich in which element?", opts:["Iron","Potassium","Calcium","Sodium"], a:1, fact:"A form of potassium makes bananas a tiny, totally harmless source of radiation."},
-  {cat:"Inventions", q:"The 'QWERTY' keyboard layout was designed in the 1870s mainly to do what?", opts:["Help people type faster","Keep early typewriters from jamming","Save ink","Look more stylish"], a:1, fact:"Spacing out the common letters stopped the old metal typewriter arms from clashing and sticking."},
-  {cat:"Number Sense", q:"How many different ways can you put the three letters A, B, C in order?", opts:["3","6","9","12"], a:1, fact:"3 × 2 × 1 = 6 — mathematicians call that '3 factorial'."},
-  {cat:"Animal Kingdom", q:"Where is a shrimp's heart located?", opts:["In its tail","In its head","In its leg","In its claw"], a:1, fact:"A shrimp's heart sits right behind its head, not in the middle of its body."},
-  {cat:"World Geography", q:"Russia is so wide that it spans how many time zones?", opts:["5","8","11","24"], a:2, fact:"When it's morning on one side of Russia, it's already evening on the other."},
+  {cat:"World Geography", q:"Which country has the most pyramids in the world?", opts:["Sudan","Mexico","Peru","Egypt"], a:0, fact:"Sudan has more than 200 pyramids — far more than Egypt — built long ago by the kingdom of Kush."},
+  {cat:"Planet Earth", q:"Which is the only continent that lies in all four hemispheres — north, south, east, and west?", opts:["Asia","Antarctica","South America","Africa"], a:3, fact:"The equator and the prime meridian both cross Africa, so it sits in all four hemispheres at once."},
+  {cat:"Wild Nature", q:"Bananas are very slightly radioactive because they're rich in which element?", opts:["Sodium","Calcium","Iron","Potassium"], a:3, fact:"A form of potassium makes bananas a tiny, totally harmless source of radiation."},
+  {cat:"Inventions", q:"The 'QWERTY' keyboard layout was designed in the 1870s mainly to do what?", opts:["Help people type faster","Save ink","Keep early typewriters from jamming","Look more stylish"], a:2, fact:"Spacing out the common letters stopped the old metal typewriter arms from clashing and sticking."},
+  {cat:"Number Sense", q:"How many different ways can you put the three letters A, B, C in order?", opts:["9","3","12","6"], a:3, fact:"3 × 2 × 1 = 6 — mathematicians call that '3 factorial'."},
+  {cat:"Animal Kingdom", q:"Where is a shrimp's heart located?", opts:["In its tail","In its leg","In its head","In its claw"], a:2, fact:"A shrimp's heart sits right behind its head, not in the middle of its body."},
+  {cat:"World Geography", q:"Russia is so wide that it spans how many time zones?", opts:["8","11","5","24"], a:1, fact:"When it's morning on one side of Russia, it's already evening on the other."},
 ];
+
+/* A more-specific follow-up (bonus) question for every main question, IN THE SAME ORDER. */
+const FOLLOWS = [
+  // Geography
+  {q:"Canberra was built to settle a rivalry between which two larger cities?", opts:["Sydney and Melbourne","Perth and Brisbane","Adelaide and Darwin","Hobart and Cairns"], a:0, fact:"It sits roughly between them as a neutral capital."},
+  {q:"About how much of Antarctica is covered in ice?", opts:["About 10%","About 50%","About 98%","None — it's bare rock"], a:2, fact:"Almost the whole continent is buried under a thick ice sheet."},
+  {q:"At which 1896 battle did Ethiopia defeat European invaders?", opts:["The Battle of Adwa","The Battle of Hastings","The Battle of Waterloo","The Battle of Cannae"], a:0, fact:"Ethiopian forces defeated an Italian army at Adwa."},
+  {q:"The Amazon River empties into which ocean?", opts:["The Pacific","The Atlantic","The Indian","The Arctic"], a:1, fact:"It pours out so much fresh water the sea is less salty for miles offshore."},
+  {q:"Which of these Great Lakes is shared by Canada and the USA?", opts:["Lake Victoria","Lake Superior","Lake Baikal","Lake Titicaca"], a:1, fact:"Lake Superior is the largest freshwater lake by surface area."},
+  // Space
+  {q:"Which is Saturn's largest moon, bigger than the planet Mercury?", opts:["Titan","Europa","Phobos","Triton"], a:0, fact:"Titan even has a thick atmosphere and lakes of liquid methane."},
+  {q:"Why is Venus so blisteringly hot?", opts:["It's closest to the Sun","Its thick atmosphere traps heat","It's made of lava","It has no atmosphere"], a:1, fact:"A runaway greenhouse effect makes it hotter than Mercury."},
+  {q:"Light travels at about how fast?", opts:["300 km per second","300,000 km per second","30 km per second","3 km per second"], a:1, fact:"That's roughly 300,000 kilometers every single second."},
+  {q:"Because Uranus is tipped on its side, what are its seasons like?", opts:["No seasons at all","Each pole gets about 21 years of sunlight, then darkness","Four short equal seasons","Only summer"], a:1, fact:"Its extreme tilt gives each pole decades of day, then decades of night."},
+  {q:"What shape is the Milky Way galaxy?", opts:["A spiral","A perfect cube","A ring","A flat triangle"], a:0, fact:"We live out on one of its curving spiral arms."},
+  // Animals
+  {q:"What unusual color is an octopus's blood?", opts:["Red","Blue","Green","Clear"], a:1, fact:"It's blue because it uses copper, not iron, to carry oxygen."},
+  {q:"Most bats find food in the dark using what?", opts:["A strong sense of smell","Echolocation (sound)","Glowing eyes","Heat vision"], a:1, fact:"They send out squeaks and listen for the echoes to 'see' with sound."},
+  {q:"What is a group of lions called?", opts:["A pride","A murder","A pod","A flock"], a:0, fact:"Lions come in a pride; fish come in a school."},
+  {q:"Why does the giant squid need such enormous eyes?", opts:["To see in the dark deep sea","To look scary","To see colors","To sleep with eyes open"], a:0, fact:"Big eyes gather what little light reaches the deep ocean."},
+  {q:"A cheetah can only run at top speed for about how long?", opts:["A few seconds","Ten minutes","An hour","All day"], a:0, fact:"It overheats fast, so the chase has to be short."},
+  // Human Body
+  {q:"What is the thin outer layer of your skin called?", opts:["The epidermis","The skeleton","The cortex","The marrow"], a:0, fact:"The epidermis is the protective layer you can see."},
+  {q:"What is that smallest bone in the ear actually named?", opts:["The femur","The stapes","The skull","The rib"], a:1, fact:"The stapes passes sound vibrations into your inner ear."},
+  {q:"About how many bones is a baby born with?", opts:["About 100","About 206","About 300","About 500"], a:2, fact:"Many fuse together as the child grows, leaving 206."},
+  {q:"What is the liquid part of blood that carries the cells called?", opts:["Plasma","Marrow","Lymph","Saliva"], a:0, fact:"Plasma is mostly water and makes up over half your blood."},
+  {q:"What slowly damages tooth enamel even though it's so hard?", opts:["Sugary, acidic foods","Cold water","Sunlight","Loud sounds"], a:0, fact:"Enamel can't grow back, so acids and sugar wear it down."},
+  // History
+  {q:"In which modern country is Machu Picchu located?", opts:["Mexico","Peru","Egypt","Italy"], a:1, fact:"It sits high in the Andes mountains of Peru."},
+  {q:"Which famous stone helped scholars finally read hieroglyphics?", opts:["The Rosetta Stone","The Blarney Stone","Stonehenge","The Philosopher's Stone"], a:0, fact:"It showed the same text in three scripts, cracking the code."},
+  {q:"Why was the Great Wall mainly built?", opts:["For decoration","To keep out invaders","As a road","To hold water"], a:1, fact:"It was a defensive barrier against attacks from the north."},
+  {q:"The Great Pyramid was built as a giant tomb for whom?", opts:["A pharaoh","A general","A merchant","A farmer"], a:0, fact:"It was built for the pharaoh Khufu over 4,500 years ago."},
+  {q:"The site of Tenochtitlan is now which modern city?", opts:["Lima","Mexico City","Madrid","Cairo"], a:1, fact:"The Aztec capital was drained and built over to become Mexico City."},
+  // Mythology
+  {q:"On which mountain did the Greek gods supposedly live?", opts:["Mount Everest","Mount Olympus","Mount Fuji","Mount Vesuvius"], a:1, fact:"Mount Olympus was believed to be the home of the gods."},
+  {q:"Which day of the week is named after the god Thor?", opts:["Tuesday","Wednesday","Thursday","Friday"], a:2, fact:"'Thursday' comes from 'Thor's day.'"},
+  {q:"Capturing Cerberus was the last of whose famous Twelve Labors?", opts:["Hercules","Achilles","Odysseus","Perseus"], a:0, fact:"Hercules had to complete twelve mighty tasks."},
+  {q:"Who built the wax wings that Icarus flew with?", opts:["His father, Daedalus","Zeus","King Minos","The Minotaur"], a:0, fact:"His inventor father Daedalus warned him not to fly too high."},
+  {q:"A creature that is half human and half goat is called a what?", opts:["A satyr","A centaur","A sphinx","A griffin"], a:0, fact:"Satyrs were playful woodland creatures in Greek myth."},
+  // Inventions
+  {q:"Spreading cheap printed books helped trigger which big movement?", opts:["The Renaissance and Reformation","The Ice Age","The Stone Age","The Cold War"], a:0, fact:"Ideas could now spread across Europe faster than ever."},
+  {q:"Who invented the World Wide Web?", opts:["Tim Berners-Lee","Thomas Edison","Steve Jobs","Albert Einstein"], a:0, fact:"He created it in 1989 to share information between scientists."},
+  {q:"A scientific unit of force is named after Newton. What is it called?", opts:["The watt","The newton","The joule","The volt"], a:1, fact:"Force is measured in newtons in science."},
+  {q:"Who invented a practical electric light bulb in 1879?", opts:["Thomas Edison","Isaac Newton","Galileo","Benjamin Franklin"], a:0, fact:"Edison's bulb made electric lighting practical for homes."},
+  {q:"Who wrote what's considered the first computer program, for Babbage's machine?", opts:["Ada Lovelace","Marie Curie","Grace Hopper","Florence Nightingale"], a:0, fact:"Ada Lovelace saw the machine could do far more than just arithmetic."},
+  // Words
+  {q:"Which of these words is a palindrome?", opts:["Apple","Level","Table","Garden"], a:1, fact:"'Level' reads the same forwards and backwards."},
+  {q:"Which of these is an example of onomatopoeia?", opts:["Happy","Sizzle","Quickly","Purple"], a:1, fact:"'Sizzle' sounds like the thing it describes."},
+  {q:"Mandarin Chinese is mainly spoken in which country?", opts:["Japan","China","Korea","Thailand"], a:1, fact:"It's the most common first language on Earth."},
+  {q:"Where does a baby joey grow safely after it's born?", opts:["In a nest","In its mother's pouch","Underground","In water"], a:1, fact:"Kangaroos are marsupials that carry their young in a pouch."},
+  {q:"Which sentence is a simile?", opts:["She is a shining star","As busy as a bee","The wind whispered","Time is money"], a:1, fact:"A simile compares using 'like' or 'as.'"},
+  // Math & Logic
+  {q:"What do you get when you divide zero by 2?", opts:["Zero, with nothing left over","One","Two","It can't be done"], a:0, fact:"Because it divides evenly by 2, zero is an even number."},
+  {q:"What is the next prime number after 2?", opts:["3","4","5","9"], a:0, fact:"3 is prime; 4 is not, because 2 divides it."},
+  {q:"What number comes after 13 in 1, 1, 2, 3, 5, 8, 13, ... ?", opts:["18","20","21","26"], a:2, fact:"Add the two before it: 8 + 13 = 21."},
+  {q:"How many degrees are inside a square, adding up all four corners?", opts:["180°","270°","360°","90°"], a:2, fact:"Each corner is 90°, and 4 × 90 = 360."},
+  {q:"In the numbers 4, 7, 7, 9, what is the 'range' (largest minus smallest)?", opts:["3","5","7","9"], a:1, fact:"Range = 9 − 4 = 5."},
+  // Art & Music
+  {q:"In which famous museum does the Mona Lisa hang today?", opts:["The Louvre in Paris","The British Museum","The Met in New York","The Vatican"], a:0, fact:"Millions visit the Louvre to see her each year."},
+  {q:"How many of a piano's 88 keys are black?", opts:["12","24","36","52"], a:2, fact:"There are 36 black keys and 52 white ones."},
+  {q:"Mixing red and yellow paint makes which color?", opts:["Green","Orange","Purple","Brown"], a:1, fact:"Red + yellow = orange, a secondary color."},
+  {q:"How does a trumpet player make sound?", opts:["By buzzing their lips","With a vibrating reed","By plucking a string","By hitting a key"], a:0, fact:"Brass players buzz their lips into the mouthpiece."},
+  // Food
+  {q:"Which ancient people drank chocolate as a bitter beverage?", opts:["The Maya and Aztecs","The Vikings","The Romans","The Egyptians"], a:0, fact:"They valued cacao beans so much they used them as money."},
+  {q:"Which flower does saffron come from?", opts:["A rose","A crocus","A tulip","A sunflower"], a:1, fact:"Each crocus gives only a few threads, so it's all hand-picked."},
+  {q:"What is the seaweed wrapping around many sushi rolls called?", opts:["Nori","Miso","Wasabi","Tofu"], a:0, fact:"Nori is dried, pressed seaweed."},
+  // Sports
+  {q:"In which ancient Greek town were the first Olympics held?", opts:["Athens","Sparta","Olympia","Troy"], a:2, fact:"The games were named after Olympia, where they took place."},
+  {q:"What do the five Olympic rings represent?", opts:["Five sports","Five inhabited continents","Five medals","Five centuries"], a:1, fact:"The interlocking rings symbolize the world coming together."},
+  {q:"What is a shuttlecock traditionally made with?", opts:["Feathers","Rubber","Steel","Glass"], a:0, fact:"Feathers (or plastic) give it that distinctive wobbly flight."},
+  // Weird & True
+  {q:"Why doesn't honey spoil?", opts:["It's always frozen","It's very low in water and acidic","It contains no sugar","It's actually a metal"], a:1, fact:"Bacteria can't grow in honey's dry, acidic environment."},
+  {q:"In which city is the Burj Khalifa located?", opts:["Dubai","New York","Shanghai","Tokyo"], a:0, fact:"It towers about 828 meters over Dubai."},
+  {q:"If thunder follows the lightning by about 5 seconds, the storm is roughly how far away?", opts:["1 mile","5 miles","10 miles","100 miles"], a:0, fact:"Sound takes about 5 seconds to travel one mile."},
+  {q:"What gas do plants give off as they make their food?", opts:["Carbon dioxide","Oxygen","Helium","Nitrogen"], a:1, fact:"Photosynthesis takes in CO2 and releases oxygen."},
+  {q:"What is the fourth state of matter, found in stars and lightning?", opts:["Powder","Plasma","Foam","Dust"], a:1, fact:"The Sun is mostly plasma — superheated, charged gas."},
+  // Dinosaurs
+  {q:"What ran along the back of a Stegosaurus?", opts:["Bony plates","Feathers","A shell","A single horn"], a:0, fact:"Its tall plates may have helped control its body temperature."},
+  {q:"Was Triceratops a meat-eater or a plant-eater?", opts:["A meat-eater","A plant-eater","Both","Neither — it didn't eat"], a:1, fact:"It used its sharp beak to snip tough plants."},
+  {q:"On which continent is the crater from that asteroid found today?", opts:["North America (near Mexico)","Antarctica","Australia","Europe"], a:0, fact:"The Chicxulub crater lies near Mexico's Yucatán."},
+  {q:"What helped mammoths survive the freezing ice age?", opts:["Thick shaggy fur","Wings","Gills","Scales"], a:0, fact:"Long fur and fat kept them warm in the cold."},
+  {q:"Which animals alive today are considered living dinosaurs?", opts:["Birds","Lizards","Crocodiles","Sharks"], a:0, fact:"Birds evolved from small feathered dinosaurs."},
+  // Oceans
+  {q:"How many high tides does most coastline get each day?", opts:["One","Two","Five","Ten"], a:1, fact:"Most places get two high and two low tides a day."},
+  {q:"The deepest point of the Mariana Trench is nicknamed what?", opts:["Challenger Deep","The Black Hole","Davy's Locker","The Abyss Gate"], a:0, fact:"Challenger Deep is about 11 kilometers straight down."},
+  {q:"What is the world's largest coral reef called?", opts:["The Great Barrier Reef","The Coral Wall","The Pacific Reef","The Blue Reef"], a:0, fact:"It's off Australia's coast and can be seen from space."},
+  {q:"How does an anglerfish's lure glow in the dark?", opts:["Glowing bacteria live inside it","It catches sunlight","It's painted","It runs on electricity"], a:0, fact:"Tiny light-making bacteria live in the lure."},
+  {q:"Roughly how deep does sunlight stop reaching in the ocean?", opts:["About 100 meters","About 1,000 meters","About 5,000 meters","It reaches the very bottom"], a:1, fact:"Below about 1,000 meters it's total darkness."},
+  // Earth & Weather
+  {q:"What often happens where two tectonic plates suddenly slip past each other?", opts:["An earthquake","A rainbow","A tide","An eclipse"], a:0, fact:"The sudden slip sends shaking waves through the ground."},
+  {q:"What is melted rock called while it's still underground?", opts:["Magma","Lava","Ash","Coal"], a:0, fact:"It's magma below ground and lava once it erupts."},
+  {q:"What is the calm center of a hurricane called?", opts:["The eye","The core","The heart","The hub"], a:0, fact:"Skies can be eerily clear in the eye while the storm rages around it."},
+  {q:"Earthquakes are often measured on which famous scale?", opts:["The Richter scale","The Celsius scale","The Beaufort scale","The pH scale"], a:0, fact:"The Richter scale rates an earthquake's magnitude."},
+  {q:"What weather does a cumulonimbus cloud usually bring?", opts:["Clear skies","Thunderstorms","Light fog","Only snow"], a:1, fact:"They carry lightning, heavy rain, and sometimes hail."},
+  // Plants & Trees
+  {q:"What green process do leaves use to make the plant's food?", opts:["Photosynthesis","Digestion","Evaporation","Hibernation"], a:0, fact:"Leaves use sunlight, water, and carbon dioxide to make sugar."},
+  {q:"Coast redwoods grow tallest along the coast of which US state?", opts:["California","Florida","Texas","Maine"], a:0, fact:"They thrive in the cool, foggy northern California coast."},
+  {q:"Why does the corpse flower smell so terrible?", opts:["To attract flies for pollination","To scare off animals","To stay cool","Because it's rotting"], a:0, fact:"Flies that love rotting smells end up carrying its pollen."},
+  {q:"If a tree's ring is wide, that year usually had what?", opts:["Good growing conditions","A drought","A wildfire","No sunlight"], a:0, fact:"Wider rings often mean a wetter, better growing year."},
+  {q:"Why does the Venus flytrap eat insects?", opts:["Its soil lacks nutrients","It has no roots","It can't use sunlight","Just for fun"], a:0, fact:"Bugs supply nutrients its boggy soil can't."},
+  // Money & Trade
+  {q:"Which currency does China use?", opts:["The yen","The yuan","The won","The euro"], a:1, fact:"China's currency is the yuan, also called the renminbi."},
+  {q:"About how many European countries use the euro?", opts:["Just 2","More than 20","Exactly 50","None anymore"], a:1, fact:"Over 20 countries share the euro."},
+  {q:"Bartering means trading goods without using what?", opts:["Money","Words","Hands","Time"], a:0, fact:"You swap items directly instead of paying with money."},
+  {q:"The UK's currency is fully called the pound ___.", opts:["sterling","golden","royal","crown"], a:0, fact:"'Pound sterling' is one of the world's oldest currencies still used."},
+  {q:"What is it called when a country buys goods from other countries?", opts:["Exporting","Importing","Bartering","Saving"], a:1, fact:"Importing is buying in; exporting is selling out."},
+  // Flags & Symbols
+  {q:"Japan is nicknamed the 'Land of the Rising ___,' matching its flag.", opts:["Sun","Moon","Star","Sea"], a:0, fact:"The red disc on Japan's flag represents the sun."},
+  {q:"Canada's maple leaf flag uses which two colors?", opts:["Red and white","Blue and gold","Green and black","Orange and purple"], a:0, fact:"Two red bars frame a white center with a red leaf."},
+  {q:"What do the 13 stripes on the US flag stand for?", opts:["13 presidents","The original 13 colonies","13 states today","13 battles"], a:1, fact:"The stripes honor the first 13 colonies."},
+  {q:"The kiwi bird is unusual because it cannot do what?", opts:["Fly","Walk","See","Eat"], a:0, fact:"Kiwis are flightless birds about the size of a chicken."},
+  {q:"When is a country's anthem usually played at the Olympics?", opts:["At the opening only","When its athlete wins gold","Never","At lunchtime"], a:1, fact:"The gold medalist's anthem plays during the ceremony."},
+  // Explorers
+  {q:"Magellan's voyage first crossed which ocean to reach the Pacific?", opts:["The Atlantic","The Indian","The Arctic","The Southern"], a:0, fact:"He sailed from the Atlantic around South America into the Pacific."},
+  {q:"Marco Polo traveled along which famous trade route?", opts:["The Silk Road","Route 66","The Oregon Trail","The Spice Ferry"], a:0, fact:"The Silk Road linked Europe and Asia for centuries of trade."},
+  {q:"Roald Amundsen came from which country?", opts:["Norway","Spain","Italy","Russia"], a:0, fact:"His Norwegian team used sled dogs to reach the Pole first."},
+  {q:"Mount Everest sits on the border of Nepal and which country?", opts:["China (Tibet)","India","Pakistan","Bhutan"], a:0, fact:"Everest straddles the Nepal–Tibet border."},
+  {q:"What was the name of the mission that first landed people on the Moon?", opts:["Apollo 11","Sputnik 1","Voyager","Gemini 4"], a:0, fact:"Apollo 11 touched down in July 1969."},
+  // How Things Work
+  {q:"The point a lever balances and pivots on is called the what?", opts:["Fulcrum","Axle","Hinge","Anchor"], a:0, fact:"Move the fulcrum and you change how much force you need."},
+  {q:"Wrapping an inclined plane around a pole makes which simple machine?", opts:["A screw","A pulley","A lever","A wedge"], a:0, fact:"A screw is basically a spiral ramp."},
+  {q:"What tiny particles flow through a wire to make electric current?", opts:["Electrons","Atoms of gold","Photons","Cells"], a:0, fact:"Electrons are negatively charged particles."},
+  {q:"What happens when you bring two OPPOSITE magnet poles together?", opts:["They attract","They repel","Nothing","They explode"], a:0, fact:"Opposite poles pull together; like poles push apart."},
+  {q:"Which of these IS a simple machine?", opts:["A pulley","A car engine","A computer","A clock"], a:0, fact:"A pulley is one of the six simple machines."},
+  // Languages & Codes
+  {q:"How do you say hello in French?", opts:["Ciao","Bonjour","Hallo","Konnichiwa"], a:1, fact:"'Bonjour' is French; 'ciao' is Italian."},
+  {q:"Braille is read mainly by people who are what?", opts:["Blind or low-vision","Deaf","Very young","Left-handed"], a:0, fact:"Fingertips feel the raised dots to read."},
+  {q:"In Morse code, the distress signal 'SOS' is which pattern?", opts:["Three dots, three dashes, three dots","All dashes","One long beep","Three dots only"], a:0, fact:"... --- ... is easy to tap and recognize."},
+  {q:"Roughly how many characters help you read most everyday Chinese?", opts:["About 26","A few thousand","Exactly 100","Over a million"], a:1, fact:"Knowing a few thousand covers most newspapers and books."},
+  {q:"The borrowed English word 'safari' comes from which language?", opts:["Swahili","Latin","Japanese","Greek"], a:0, fact:"In Swahili, 'safari' means 'journey.'"},
+  // Festivals
+  {q:"What do people light during Diwali?", opts:["Small oil lamps called diyas","Campfires","Fireflies","Streetlights"], a:0, fact:"Rows of diyas symbolize light triumphing over darkness."},
+  {q:"Which flower is most associated with Day of the Dead altars?", opts:["Marigolds","Roses","Tulips","Daisies"], a:0, fact:"Bright orange marigolds are believed to guide spirits home."},
+  {q:"Which color is considered lucky and worn a lot for Lunar New Year?", opts:["Red","Black","Gray","Brown"], a:0, fact:"Red is thought to bring good fortune and scare off bad luck."},
+  {q:"Which Brazilian city throws the most famous Carnival?", opts:["Rio de Janeiro","Lisbon","Buenos Aires","Madrid"], a:0, fact:"Rio's Carnival draws millions for parades and samba."},
+  {q:"Which of these is one of the 12 Chinese zodiac animals?", opts:["Dragon","Penguin","Elephant","Kangaroo"], a:0, fact:"The twelve are rat, ox, tiger, rabbit, dragon, snake, horse, goat, monkey, rooster, dog, and pig."},
+];
+
+/* Follow-ups for the Final Question pool, in the same order. */
+const FINAL_FOLLOWS = [
+  {q:"The pyramids of Sudan were built by the ancient kingdom of ___.", opts:["Kush","Rome","Mali","Persia"], a:0, fact:"The kingdom of Kush built steep, narrow pyramids."},
+  {q:"Which imaginary line runs east-to-west through Africa, splitting it north and south?", opts:["The Equator","The Date Line","The Tropic of Cancer only","The Arctic Circle"], a:0, fact:"Both the Equator and the Prime Meridian cross Africa."},
+  {q:"Potassium's one-letter symbol on the periodic table is what?", opts:["K","P","Po","Pt"], a:0, fact:"The symbol K comes from potassium's Latin name, kalium."},
+  {q:"Which letters make up the first row of letter keys on a QWERTY keyboard?", opts:["Q W E R T Y","A B C D E F","Z X C V B N","H J K L M N"], a:0, fact:"The layout is named after those first six keys."},
+  {q:"How many ways can you arrange just two letters, A and B?", opts:["1","2","4","6"], a:1, fact:"AB and BA — that's 2, which is 2 × 1."},
+  {q:"A shrimp belongs to which animal group?", opts:["Crustaceans","Fish","Insects","Mammals"], a:0, fact:"Crustaceans include shrimp, crabs, and lobsters."},
+  {q:"Russia is the world's largest country measured by what?", opts:["Land area","Population","Number of islands","Rainfall"], a:0, fact:"By land area it's far bigger than any other country."},
+];
+
+QUESTIONS.forEach((q,i)=>{ q.follow = FOLLOWS[i]; });
+FINAL_QUESTIONS.forEach((q,i)=>{ q.follow = FINAL_FOLLOWS[i]; });
 
 const TEAM_COLORS = ['var(--team-0)','var(--team-1)','var(--team-2)','var(--team-3)','var(--team-4)','var(--team-5)','var(--team-6)','var(--team-7)'];
 
@@ -445,6 +602,12 @@ const state = {
   inFinal:false,
   finalQ:null,
   wagers:{},          // teamIndex -> wagered points (final round)
+  bonusIdx:-1,        // which deck question triggers its follow-up
+  bonusUsed:false,
+  inBonus:false,
+  eligible:[],        // team indices allowed to answer the bonus
+  bonusPicks:{},
+  afterReveal:null,
 };
 
 const stage = document.getElementById('stage');
@@ -562,6 +725,8 @@ function startGame(){
   const base = state.shuffle ? shuffled(QUESTIONS) : QUESTIONS.slice();
   state.deck = state.count==='all' ? base : base.slice(0, Math.min(state.count, base.length));
   state.idx=0; state.phase='play';
+  state.bonusUsed=false; state.inBonus=false; state.eligible=[]; state.bonusPicks={};
+  state.bonusIdx = Math.floor(Math.random()*state.deck.length); // one surprise bonus per game
   loadQuestion();
 }
 
@@ -569,7 +734,8 @@ function startGame(){
 function currentQuestion(){ return state.inFinal ? state.finalQ : state.deck[state.idx]; }
 
 function loadQuestion(){
-  state.picks={}; state.revealed=false;
+  state.picks={}; state.revealed=false; state.inBonus=false;
+  state.afterReveal=nextQuestion; state.phase='play';
   renderBunting();
   renderQuestion();
 }
@@ -714,8 +880,13 @@ function revealAnswer(){
     document.querySelectorAll(`.choice[data-team="${ti}"]`).forEach(b=>b.disabled=true);
   });
   document.getElementById('fact').classList.add('show');
+  const isBonus = !fin && !state.bonusUsed && state.idx===state.bonusIdx;
+  if(isBonus) state.eligible = state.teams.map((_,ti)=>ti).filter(ti=>state.picks[ti]===q.a);
+  state.afterReveal = isBonus ? startBonus : nextQuestion;
   const btn=document.getElementById('revealBtn');
-  if(fin) btn.textContent='See final scores →';
+  btn.onclick = state.afterReveal;
+  if(isBonus) btn.textContent='⭐ Bonus question →';
+  else if(fin) btn.textContent='See final scores →';
   else btn.textContent = (state.idx < state.deck.length-1 || state.finalEnabled) ? 'Next →' : 'See final scores →';
   renderBunting(deltas);
 }
@@ -725,6 +896,129 @@ function nextQuestion(){
   if(state.idx < state.deck.length-1){ state.idx++; loadQuestion(); return; }
   if(state.finalEnabled){ startFinal(); return; }
   renderEnd();
+}
+
+/* ============================ BONUS FOLLOW-UP ============================ */
+function startBonus(){
+  state.phase='bonus'; state.inBonus=true; state.bonusUsed=true;
+  state.bonusPicks={}; state.revealed=false;
+  renderBunting();
+  renderBonus();
+}
+
+function renderBonus(){
+  const parent=state.deck[state.idx];
+  const fq=parent.follow;
+  const bonus=PTS[parent.diff];
+  const eligible=state.eligible||[];
+  const noneEligible=eligible.length===0;
+  stage.innerHTML=`
+  <div class="panel bonus-panel">
+    <div class="qhead">
+      <span class="eyebrow bonus">⭐ Bonus question</span>
+      <span class="pts">worth <b>+${bonus}</b></span>
+    </div>
+    <h2 class="final-title">Follow-up for bonus points!</h2>
+    <p class="picks-sub" style="font-size:1.02rem;margin-bottom:6px;">${noneEligible
+      ? "No team got the last question right, so this bonus goes unclaimed — but here's the answer anyway."
+      : "Only the team(s) who got the last question right can answer this one."}</p>
+    <div class="question">${escapeHtml(fq.q)}</div>
+    <div class="answers" id="answers">
+      ${fq.opts.map((o,i)=>`
+        <div class="answer" data-i="${i}">
+          <span class="letter">${'ABCD'[i]}</span>
+          <span class="atext">${escapeHtml(o)}</span>
+          <span class="mark">✓</span>
+          <span class="picks" id="picks-${i}"></span>
+        </div>`).join('')}
+    </div>
+    <div class="picks-block">
+      <div class="picks-title">Eligible teams answer</div>
+      <div class="picks-sub">Tap the letter each eligible team chose.</div>
+      <div id="teamPicks"></div>
+    </div>
+    <div class="reveal-fact" id="fact"><b>Did you know?</b> ${escapeHtml(fq.fact)}</div>
+    <div class="controls">
+      <span></span>
+      <button class="btn ember big" id="revealBtn">Reveal bonus answer</button>
+    </div>
+  </div>`;
+  drawBonusPicks();
+  document.getElementById('revealBtn').onclick=()=> state.revealed ? exitBonus() : revealBonus();
+}
+
+function drawBonusPicks(){
+  const fq=state.deck[state.idx].follow;
+  const eligible=state.eligible||[];
+  const wrap=document.getElementById('teamPicks');
+  wrap.innerHTML=state.teams.map((t,ti)=>{
+    const elig=eligible.includes(ti);
+    return `<div class="team-pick ${elig?'':'out'}">
+      <span class="team-pill"><span class="team-dot" style="background:${t.color}"></span>${escapeHtml(t.name)}</span>
+      ${elig
+        ? `<div class="choice-set" data-team="${ti}">${fq.opts.map((_,ai)=>`<button class="choice" data-team="${ti}" data-ans="${ai}" aria-pressed="false">${'ABCD'[ai]}</button>`).join('')}</div>`
+        : `<span class="satout">sat out — missed the last question</span>`}
+      <span class="team-result" id="res-${ti}"></span>
+    </div>`;
+  }).join('');
+  wrap.querySelectorAll('.choice').forEach(btn=>{
+    btn.onclick=()=>{
+      if(state.revealed) return;
+      const ti=+btn.dataset.team, ai=+btn.dataset.ans;
+      state.bonusPicks[ti]=ai;
+      wrap.querySelectorAll(`.choice[data-team="${ti}"]`).forEach(b=>{
+        const on=+b.dataset.ans===ai;
+        b.setAttribute('aria-pressed',on);
+        b.style.background=on?state.teams[ti].color:'';
+      });
+      refreshBonusChips();
+    };
+  });
+  refreshBonusChips();
+}
+
+function refreshBonusChips(){
+  const fq=state.deck[state.idx].follow;
+  for(let ai=0; ai<fq.opts.length; ai++){
+    const box=document.getElementById('picks-'+ai); if(!box) continue;
+    const chips=[];
+    state.teams.forEach((t,ti)=>{ if(state.bonusPicks[ti]===ai) chips.push(`<span class="pick-chip" style="background:${t.color}">${escapeHtml(t.name)}</span>`); });
+    box.innerHTML=chips.join('');
+  }
+}
+
+function revealBonus(){
+  const parent=state.deck[state.idx];
+  const fq=parent.follow;
+  const bonus=PTS[parent.diff];
+  const eligible=state.eligible||[];
+  state.revealed=true;
+  const deltas={};
+  document.querySelectorAll('#answers .answer').forEach(card=>{
+    const i=+card.dataset.i;
+    if(i===fq.a) card.classList.add('correct'); else card.classList.add('is-wrong');
+  });
+  state.teams.forEach((t,ti)=>{
+    const res=document.getElementById('res-'+ti); if(!res) return;
+    if(!eligible.includes(ti)) return;
+    if(state.bonusPicks[ti]===fq.a){
+      t.score+=bonus; deltas[ti]=bonus;
+      res.className='team-result hit'; res.textContent=`bonus +${bonus}`;
+    } else {
+      res.className='team-result miss';
+      res.textContent= state.bonusPicks[ti]===undefined ? 'no answer' : '✕';
+    }
+    document.querySelectorAll(`.choice[data-team="${ti}"]`).forEach(b=>b.disabled=true);
+  });
+  document.getElementById('fact').classList.add('show');
+  const btn=document.getElementById('revealBtn');
+  btn.textContent='Continue →'; btn.onclick=exitBonus;
+  renderBunting(deltas);
+}
+
+function exitBonus(){
+  state.inBonus=false; state.phase='play';
+  nextQuestion();
 }
 
 /* ============================ FINAL ROUND ============================ */
@@ -854,9 +1148,12 @@ function launchConfetti(){
 
 /* ============================ KEYBOARD ============================ */
 document.addEventListener('keydown',e=>{
-  if(state.phase!=='play') return;
-  if(e.key==='Enter'){ e.preventDefault(); state.revealed?nextQuestion():revealAnswer(); }
-  if(e.key==='ArrowLeft' && !state.inFinal && state.idx>0 && !state.revealed){ state.idx--; loadQuestion(); }
+  if(e.key==='Enter'){
+    if(state.phase==='play'){ e.preventDefault(); state.revealed ? (state.afterReveal&&state.afterReveal()) : revealAnswer(); }
+    else if(state.phase==='bonus'){ e.preventDefault(); state.revealed ? exitBonus() : revealBonus(); }
+    return;
+  }
+  if(e.key==='ArrowLeft' && state.phase==='play' && !state.inFinal && !state.inBonus && state.idx>0 && !state.revealed){ state.idx--; loadQuestion(); }
 });
 
 /* ============================ BOOT ============================ */
