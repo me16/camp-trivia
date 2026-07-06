@@ -857,6 +857,178 @@ const G3_FINAL_FOLLOWS = [
 G3_QUESTIONS.forEach((q,i)=>{ q.follow = G3_FOLLOWS[i]; });
 G3_FINAL_QUESTIONS.forEach((q,i)=>{ q.follow = G3_FINAL_FOLLOWS[i]; });
 
+/* ---- GROUP 3 EASY MODE (direct-question set; harder than Group 2, gentler than Hard Mode) ---- */
+const G3E_QUESTIONS = [
+  // GEOGRAPHY
+  {cat:"Geography", diff:"M", q:"What is the smallest country in the world by area?", opts:["Monaco","San Marino","Liechtenstein","Vatican City"], a:3, fact:"Vatican City is about 0.2 square miles — you could walk across the entire country in a few minutes."},
+  {cat:"Geography", diff:"M", q:"What is the capital city of Canada?", opts:["Ottawa","Toronto","Vancouver","Montreal"], a:0, fact:"Toronto is Canada's biggest city, but Ottawa is the capital, chosen partly as a compromise location."},
+  {cat:"Geography", diff:"M", q:"Which U.S. state is the largest by land area?", opts:["Texas","Alaska","California","Montana"], a:1, fact:"Alaska is more than twice the size of Texas, even though far fewer people live there."},
+  {cat:"Geography", diff:"E", q:"The Great Barrier Reef lies off the coast of which country?", opts:["Brazil","Indonesia","Mexico","Australia"], a:3, fact:"Stretching over 1,400 miles, it's the largest coral reef system on Earth and visible from space."},
+  // SPACE
+  {cat:"Space", diff:"M", q:"Which planet is the hottest in our solar system?", opts:["Mercury","Venus","Mars","Jupiter"], a:1, fact:"Mercury is closer to the Sun, but Venus's thick atmosphere traps heat, making it the hottest."},
+  {cat:"Space", diff:"E", q:"Which is the largest planet in our solar system?", opts:["Saturn","Jupiter","Neptune","Earth"], a:1, fact:"Jupiter is so big that all the other planets could fit inside it with room to spare."},
+  {cat:"Space", diff:"M", q:"What do we call a space rock that burns up as a streak of light in Earth's atmosphere?", opts:["A comet","An asteroid","A meteor","A satellite"], a:2, fact:"The same rock is a meteoroid in space, a meteor as it streaks through the sky, and a meteorite if it lands."},
+  {cat:"Space", diff:"M", q:"How many planets are in our solar system?", opts:["Eight","Nine","Seven","Ten"], a:0, fact:"Pluto was counted as the ninth planet until 2006, when it was reclassified as a dwarf planet."},
+  // ANIMALS
+  {cat:"Animals", diff:"E", q:"What is the largest animal ever known to have lived?", opts:["The African elephant","The Tyrannosaurus rex","The blue whale","The great white shark"], a:2, fact:"A blue whale's heart alone can be about the size of a small car."},
+  {cat:"Animals", diff:"M", q:"What do we call an animal that eats only plants?", opts:["A carnivore","An omnivore","A herbivore","A predator"], a:2, fact:"Cows, rabbits, and deer are all herbivores, with teeth built for grinding tough plants."},
+  {cat:"Animals", diff:"M", q:"Which bird is the only one able to truly fly backwards?", opts:["The eagle","The hummingbird","The owl","The penguin"], a:1, fact:"A hummingbird can beat its wings dozens of times per second, letting it hover and even reverse."},
+  {cat:"Animals", diff:"M", q:"What is a group of lions called?", opts:["A pack","A herd","A flock","A pride"], a:3, fact:"A pride works together to hunt and raise cubs, and is usually led by related females."},
+  // HUMAN BODY
+  {cat:"Human Body", diff:"M", q:"Which organs are mainly responsible for filtering waste from your blood?", opts:["The lungs","The liver","The kidneys","The stomach"], a:2, fact:"Your two kidneys filter your entire blood supply many times a day, sending waste out as urine."},
+  {cat:"Human Body", diff:"M", q:"Which organ in your body produces insulin?", opts:["The pancreas","The liver","The heart","The lungs"], a:0, fact:"Insulin helps your body use sugar for energy; when the pancreas can't make enough, it can lead to diabetes."},
+  {cat:"Human Body", diff:"M", q:"Which type of blood cells carry oxygen around your body?", opts:["White blood cells","Platelets","Nerve cells","Red blood cells"], a:3, fact:"Red blood cells get their color from iron-rich hemoglobin, which grabs onto oxygen."},
+  {cat:"Human Body", diff:"M", q:"How many chambers does the human heart have?", opts:["Two","Three","Four","Six"], a:2, fact:"Two chambers receive blood coming in, and two pump it back out to the lungs and body."},
+  // HISTORY
+  {cat:"History", diff:"M", q:"Which of the Seven Wonders of the Ancient World still stands today?", opts:["The Great Pyramid of Giza","The Hanging Gardens of Babylon","The Colossus of Rhodes","The Lighthouse of Alexandria"], a:0, fact:"The Great Pyramid is the oldest of the seven wonders and the only one still largely intact."},
+  {cat:"History", diff:"E", q:"The Titanic sank in 1912 after striking what?", opts:["A reef","Another ship","A storm wave","An iceberg"], a:3, fact:"The Titanic was called 'unsinkable,' but it went down on its very first voyage."},
+  {cat:"History", diff:"M", q:"Whose 1492 voyage led Europeans to the Americas?", opts:["Ferdinand Magellan","Christopher Columbus","Marco Polo","Vasco da Gama"], a:1, fact:"Columbus was actually trying to reach Asia by sailing west when he reached the Caribbean."},
+  {cat:"History", diff:"M", q:"The ancient Romans mainly spoke which language?", opts:["Greek","Latin","Italian","Spanish"], a:1, fact:"Latin later branched into languages like Italian, Spanish, French, and Portuguese."},
+  // MYTHOLOGY
+  {cat:"Mythology", diff:"E", q:"In Greek mythology, who is the king of the gods?", opts:["Hades","Zeus","Apollo","Ares"], a:1, fact:"Zeus ruled the sky and was said to hurl thunderbolts from Mount Olympus."},
+  {cat:"Mythology", diff:"M", q:"Which Greek hero was famous for having one weak spot on his heel?", opts:["Hercules","Perseus","Odysseus","Achilles"], a:3, fact:"The phrase 'Achilles' heel' still means a person's one big weakness."},
+  {cat:"Mythology", diff:"M", q:"In Norse mythology, who is the god of thunder?", opts:["Thor","Odin","Loki","Freyr"], a:0, fact:"Thor wielded a mighty hammer named Mjolnir, said to always return to his hand."},
+  {cat:"Mythology", diff:"M", q:"In Greek myth, which creature had snakes for hair and could turn people to stone?", opts:["The Minotaur","The Sphinx","Medusa","The Cyclops"], a:2, fact:"The hero Perseus defeated Medusa by looking only at her reflection in his shield."},
+  // SCIENCE
+  {cat:"Science", diff:"M", q:"Who is said to have developed the theory of gravity after watching an apple fall?", opts:["Albert Einstein","Galileo Galilei","Isaac Newton","Charles Darwin"], a:2, fact:"Whether the apple story is fully true or not, Newton did describe the laws of gravity and motion."},
+  {cat:"Science", diff:"M", q:"Which gas do plants take in from the air to make their food?", opts:["Carbon dioxide","Oxygen","Nitrogen","Hydrogen"], a:0, fact:"Plants use carbon dioxide, water, and sunlight to make food in a process called photosynthesis."},
+  {cat:"Science", diff:"M", q:"Water is made of hydrogen and which other element?", opts:["Nitrogen","Oxygen","Carbon","Helium"], a:1, fact:"That's why water's chemical formula is H2O — two hydrogen atoms and one oxygen atom."},
+  {cat:"Science", diff:"M", q:"Who is most often credited with inventing the practical light bulb?", opts:["Isaac Newton","Thomas Edison","Benjamin Franklin","Nikola Tesla"], a:1, fact:"Edison improved earlier designs into a bulb that could last long enough to be useful in homes."},
+  // WORDS
+  {cat:"Words", diff:"M", q:"What do you call a word that means the opposite of another word?", opts:["A synonym","A homophone","A pronoun","An antonym"], a:3, fact:"'Hot' and 'cold' are antonyms, while 'big' and 'large' are synonyms."},
+  {cat:"Words", diff:"M", q:"Words that sound the same but have different meanings, like 'flower' and 'flour,' are called what?", opts:["Antonyms","Synonyms","Adverbs","Homophones"], a:3, fact:"'Their,' 'there,' and 'they're' are a famously tricky set of homophones."},
+  {cat:"Words", diff:"M", q:"What do we call a word that names a person, place, or thing?", opts:["A verb","An adjective","A noun","An adverb"], a:2, fact:"'Dog,' 'city,' and 'happiness' are all nouns."},
+  {cat:"Words", diff:"M", q:"A word like 'quickly' or 'quietly' that describes how an action is done is called what?", opts:["An adjective","An adverb","A noun","A pronoun"], a:1, fact:"Many, but not all, adverbs end in '-ly.'"},
+  // MATH & LOGIC
+  {cat:"Math & Logic", diff:"M", q:"What do we call a triangle with all three sides equal in length?", opts:["An equilateral triangle","An isosceles triangle","A scalene triangle","A right triangle"], a:0, fact:"In an equilateral triangle, all three angles are also equal, at 60 degrees each."},
+  {cat:"Math & Logic", diff:"M", q:"What is the value of pi rounded to two decimal places?", opts:["3.41","2.14","3.12","3.14"], a:3, fact:"Pi is the distance around a circle divided by the distance across it, and its digits never end."},
+  {cat:"Math & Logic", diff:"M", q:"How many sides does a hexagon have?", opts:["Five","Seven","Six","Eight"], a:2, fact:"Honeybees build their honeycomb out of hexagons because the shape fits together with no wasted space."},
+  {cat:"Math & Logic", diff:"M", q:"What do we call the answer to a multiplication problem?", opts:["The sum","The difference","The quotient","The product"], a:3, fact:"The product of 4 and 5 is 20."},
+  // ART & MUSIC
+  {cat:"Art & Music", diff:"E", q:"How many colors are traditionally counted in a rainbow?", opts:["Five","Six","Nine","Seven"], a:3, fact:"The classic order is red, orange, yellow, green, blue, indigo, and violet."},
+  {cat:"Art & Music", diff:"E", q:"Who painted the famous portrait known as the Mona Lisa?", opts:["Leonardo da Vinci","Vincent van Gogh","Pablo Picasso","Michelangelo"], a:0, fact:"The Mona Lisa hangs in the Louvre museum in Paris and is protected behind thick glass."},
+  {cat:"Art & Music", diff:"M", q:"How many strings does a standard guitar have?", opts:["Six","Four","Five","Eight"], a:0, fact:"A standard bass guitar, by contrast, usually has just four strings."},
+  {cat:"Art & Music", diff:"E", q:"Mixing blue and yellow paint makes which color?", opts:["Green","Purple","Orange","Brown"], a:0, fact:"Red, yellow, and blue are the primary paint colors that mix to make the others."},
+  // FOOD
+  {cat:"Food", diff:"E", q:"Which fruit is the main ingredient in guacamole?", opts:["Lime","Avocado","Tomato","Mango"], a:1, fact:"Avocados are unusual fruits because they're high in healthy fats rather than sugar."},
+  {cat:"Food", diff:"M", q:"Which common spice comes from the dried inner bark of a tree?", opts:["Pepper","Cinnamon","Ginger","Basil"], a:1, fact:"The bark is peeled, dried, and curls into the sticks we call cinnamon."},
+  {cat:"Food", diff:"M", q:"Rice is often grown in flooded fields called what?", opts:["Paddies","Meadows","Orchards","Pastures"], a:0, fact:"Flooding the fields helps rice grow while keeping many weeds from taking over."},
+  {cat:"Food", diff:"E", q:"Pizza and pasta are traditional dishes originating from which country?", opts:["Greece","Italy","Spain","France"], a:1, fact:"Different regions of Italy are known for their own styles of pizza and pasta."},
+  // SPORTS
+  {cat:"Sports", diff:"M", q:"How many players from one team are on the field at once in soccer?", opts:["Nine","Ten","Eleven","Twelve"], a:2, fact:"One of those eleven players is the goalkeeper, the only one allowed to use their hands."},
+  {cat:"Sports", diff:"E", q:"In which sport would you perform a slam dunk?", opts:["Volleyball","Tennis","Baseball","Basketball"], a:3, fact:"A slam dunk happens when a player jumps and pushes the ball straight down through the hoop."},
+  {cat:"Sports", diff:"M", q:"How many interlocking rings are on the Olympic flag?", opts:["Five","Four","Six","Seven"], a:0, fact:"The five rings stand for the five major regions of the world coming together."},
+  {cat:"Sports", diff:"M", q:"In tennis, what word is used for a score of zero?", opts:["Nil","Blank","Love","Duck"], a:2, fact:"So a score of 15 to 0 is announced as 'fifteen–love.'"},
+  // WEIRD & TRUE
+  {cat:"Weird & True", diff:"M", q:"Which is the only metal that is liquid at normal room temperature?", opts:["Iron","Aluminum","Mercury","Copper"], a:2, fact:"Because it flows like a liquid, mercury was once widely used inside thermometers."},
+  {cat:"Weird & True", diff:"M", q:"What word describes animals that are mostly active at night?", opts:["Migratory","Extinct","Amphibious","Nocturnal"], a:3, fact:"Owls and bats are nocturnal, hunting in the dark when many other animals are asleep."},
+  {cat:"Weird & True", diff:"M", q:"Which is hotter: a bolt of lightning or the surface of the Sun?", opts:["The surface of the Sun","A bolt of lightning","They are exactly equal","Neither is hot"], a:1, fact:"A lightning bolt can be several times hotter than the Sun's surface, though only for an instant."},
+  {cat:"Weird & True", diff:"M", q:"Which gas makes up the largest part of the air we breathe?", opts:["Oxygen","Carbon dioxide","Hydrogen","Nitrogen"], a:3, fact:"Air is about 78% nitrogen and only around 21% oxygen."},
+  // DINOSAURS
+  {cat:"Dinosaurs", diff:"M", q:"Dinosaurs lived during every era below EXCEPT which one?", opts:["The Triassic period","The Jurassic period","The Ice Age","The Cretaceous period"], a:2, fact:"The Ice Age came long after the non-bird dinosaurs had already gone extinct."},
+  {cat:"Dinosaurs", diff:"M", q:"What do we call scientists who study dinosaurs and other fossils?", opts:["Paleontologists","Astronomers","Geologists","Archaeologists"], a:0, fact:"Archaeologists study human history and objects, while paleontologists study ancient life through fossils."},
+  {cat:"Dinosaurs", diff:"M", q:"What do we call a dinosaur or animal that eats meat?", opts:["A carnivore","A herbivore","An omnivore","A scavenger"], a:0, fact:"Tyrannosaurus rex was a famous carnivore, with teeth built for tearing flesh."},
+  {cat:"Dinosaurs", diff:"M", q:"Roughly how long ago did the last non-bird dinosaurs go extinct?", opts:["About 6,000 years ago","About 1 million years ago","About 500 million years ago","About 66 million years ago"], a:3, fact:"Many scientists think a huge asteroid impact helped cause their extinction."},
+  // OCEANS
+  {cat:"Oceans", diff:"M", q:"What is the deepest known part of the world's oceans called?", opts:["The Bermuda Triangle","The Grand Canyon","The Mariana Trench","The Great Rift"], a:2, fact:"It's so deep that if you dropped Mount Everest into it, the peak would still be underwater."},
+  {cat:"Oceans", diff:"M", q:"What is the main cause of the ocean's daily tides?", opts:["The Sun's heat","Ocean currents","The Moon's gravity","Underwater wind"], a:2, fact:"The Moon's pull tugs the oceans, creating a bulge of water that we experience as high tide."},
+  {cat:"Oceans", diff:"M", q:"Coral reefs are built by tiny living creatures called what?", opts:["Sea sponges","Coral polyps","Barnacles","Plankton"], a:1, fact:"Each polyp is a small soft-bodied animal that builds a hard skeleton, forming the reef over time."},
+  {cat:"Oceans", diff:"E", q:"Which is the largest ocean on Earth?", opts:["The Pacific Ocean","The Atlantic Ocean","The Indian Ocean","The Arctic Ocean"], a:0, fact:"The Pacific is so large it covers roughly a third of the planet's surface."},
+];
+
+const G3E_FINAL_QUESTIONS = [
+  // WORLD GEOGRAPHY
+  {cat:"World Geography", diff:"M", q:"How many continents are there on Earth?", opts:["Six","Seven","Five","Eight"], a:1, fact:"The seven are Asia, Africa, North America, South America, Antarctica, Europe, and Australia."},
+  // SCIENCE LAB
+  {cat:"Science Lab", diff:"M", q:"What is the chemical symbol for gold?", opts:["Go","Gd","Au","Ag"], a:2, fact:"The symbol comes from 'aurum,' the Latin word for gold."},
+  // SPACE
+  {cat:"Space", diff:"M", q:"Which planet is closest to the Sun?", opts:["Mercury","Venus","Earth","Mars"], a:0, fact:"A year on Mercury — one trip around the Sun — takes just 88 Earth days."},
+  // LITERATURE
+  {cat:"Literature", diff:"M", q:"Who wrote the plays 'Romeo and Juliet' and 'Hamlet'?", opts:["William Shakespeare","Charles Dickens","Mark Twain","Homer"], a:0, fact:"Shakespeare wrote around 37 plays and is often called the greatest writer in the English language."},
+  // MOUNTAINS
+  {cat:"Mountains", diff:"M", q:"What is the tallest mountain on Earth above sea level?", opts:["Mount Kilimanjaro","Mount Everest","Mount Fuji","The Matterhorn"], a:1, fact:"Everest's peak reaches about 29,000 feet, high enough that climbers need extra oxygen."},
+  // ANIMAL KINGDOM
+  {cat:"Animal Kingdom", diff:"M", q:"What do we call an animal that eats both plants and meat?", opts:["A herbivore","A carnivore","An omnivore","A predator"], a:2, fact:"Bears, pigs, and humans are all omnivores."},
+  // NUMBER SENSE
+  {cat:"Number Sense", diff:"M", q:"How many degrees are in a right angle?", opts:["45 degrees","180 degrees","360 degrees","90 degrees"], a:3, fact:"A right angle looks like the corner of a square and is often marked with a small square symbol."},
+];
+
+const G3E_FOLLOWS = [
+  {q:"Vatican City sits entirely inside which larger city?", opts:["Venice","Madrid","Athens","Rome"], a:3, fact:"It's an independent state completely surrounded by the city of Rome, Italy."},
+  {q:"Toronto sits on the shore of which Great Lake?", opts:["Lake Ontario","Lake Erie","Lake Huron","Lake Michigan"], a:0, fact:"Lake Ontario is the smallest of the five Great Lakes by surface area."},
+  {q:"Which U.S. state has the smallest land area?", opts:["Delaware","Rhode Island","Connecticut","Hawaii"], a:1, fact:"You could fit hundreds of Rhode Islands inside Alaska."},
+  {q:"The Great Barrier Reef is found in which ocean?", opts:["The Pacific Ocean","The Indian Ocean","The Atlantic Ocean","The Arctic Ocean"], a:0, fact:"It sits in the Coral Sea, part of the western Pacific."},
+  {q:"Which planet is closest to the Sun?", opts:["Venus","Earth","Mercury","Mars"], a:2, fact:"Despite being closest, Mercury isn't the hottest because it has almost no atmosphere to hold heat."},
+  {q:"Jupiter is famous for a giant storm known as what?", opts:["The Great Red Spot","The Big Eye","The Red Cyclone","The Crimson Sea"], a:0, fact:"This storm is larger than the entire Earth and has raged for centuries."},
+  {q:"What do we call a meteor that survives and lands on the ground?", opts:["A comet","An asteroid","A meteorite","A crater"], a:2, fact:"Most meteors burn up completely before ever reaching the surface."},
+  {q:"What is Pluto now classified as?", opts:["A moon","A comet","A dwarf planet","An asteroid"], a:2, fact:"Pluto shares its region of space, the Kuiper Belt, with many other icy objects."},
+  {q:"What do most large whales, like the blue whale, eat?", opts:["Large fish","Tiny krill","Seals","Squid only"], a:1, fact:"Blue whales can eat several tons of the shrimp-like krill in a single day."},
+  {q:"What do we call an animal that eats only meat?", opts:["A herbivore","A carnivore","An omnivore","A scavenger"], a:1, fact:"Lions and tigers are carnivores, with sharp teeth for tearing meat."},
+  {q:"Roughly how many times per second can a hummingbird beat its wings?", opts:["Around 5 times","Around 50 times","Around 500 times","Around once"], a:1, fact:"That rapid beating creates the humming sound they're named for."},
+  {q:"What is a group of wolves called?", opts:["A pride","A herd","A troop","A pack"], a:3, fact:"Wolf packs are usually a family group led by a breeding pair."},
+  {q:"Waste filtered by the kidneys leaves the body as what?", opts:["Urine","Sweat","Carbon dioxide","Saliva"], a:0, fact:"The kidneys carefully balance water and salts while removing waste."},
+  {q:"Insulin helps your body control the level of what in your blood?", opts:["Oxygen","Salt","Sugar","Water"], a:2, fact:"Blood sugar, also called glucose, is your body's main quick source of energy."},
+  {q:"Which part of blood helps it clot and stop bleeding?", opts:["Red blood cells","Plasma","Platelets","White blood cells"], a:2, fact:"Platelets rush to a cut and stick together to form a plug."},
+  {q:"Which body system does the heart belong to?", opts:["The digestive system","The circulatory system","The nervous system","The respiratory system"], a:1, fact:"The circulatory system moves blood, oxygen, and nutrients through your whole body."},
+  {q:"The Great Pyramid was built as a tomb for whom?", opts:["An Egyptian pharaoh","A Roman emperor","A Greek king","A Persian queen"], a:0, fact:"It was built for the pharaoh Khufu around 4,500 years ago."},
+  {q:"The Titanic was sailing across which ocean when it sank?", opts:["The Pacific Ocean","The Indian Ocean","The Arctic Ocean","The Atlantic Ocean"], a:3, fact:"It was heading from England to New York City."},
+  {q:"Columbus was sailing under the flag of which country?", opts:["Portugal","Spain","England","Italy"], a:1, fact:"The Spanish king and queen funded his voyage across the Atlantic."},
+  {q:"What do we call the languages, like Spanish and French, that grew out of Latin?", opts:["Nordic languages","Romance languages","Slavic languages","Celtic languages"], a:1, fact:"The name comes from 'Roman,' not from romance the way we usually mean it."},
+  {q:"Zeus ruled the sky, while his brother Poseidon ruled what?", opts:["The underworld","The mountains","The sun","The sea"], a:3, fact:"Their brother Hades ruled the underworld."},
+  {q:"The tendon at the back of your ankle is named after Achilles. What is it called?", opts:["The Achilles muscle","The heel cord nerve","The Achilles tendon","The ankle ligament"], a:2, fact:"It's the thick, strong tendon connecting your calf muscle to your heel bone."},
+  {q:"Which day of the week is named after Thor?", opts:["Tuesday","Wednesday","Friday","Thursday"], a:3, fact:"'Thursday' comes from 'Thor's day.'"},
+  {q:"Medusa was one of three monstrous sisters known collectively as what?", opts:["The Fates","The Muses","The Furies","The Gorgons"], a:3, fact:"Of the three Gorgons, only Medusa could be killed."},
+  {q:"Gravity is the force that pulls objects toward what?", opts:["The sky","The Sun only","Each other","Warm places"], a:2, fact:"Bigger objects, like planets, pull harder, which is why we stay on the ground."},
+  {q:"Which gas do plants release as they make food during photosynthesis?", opts:["Oxygen","Carbon dioxide","Nitrogen","Helium"], a:0, fact:"That's the same oxygen that people and animals need to breathe."},
+  {q:"How many hydrogen atoms are in a single molecule of water?", opts:["One","Three","Four","Two"], a:3, fact:"The '2' in H2O tells you there are two hydrogen atoms."},
+  {q:"Benjamin Franklin is famous for an experiment involving a kite and what?", opts:["A magnet","A telescope","Lightning","A battery"], a:2, fact:"His work helped show that lightning is a form of electricity."},
+  {q:"What do you call two words that mean the same thing, like 'happy' and 'glad'?", opts:["Antonyms","Synonyms","Homophones","Adjectives"], a:1, fact:"A thesaurus is a book full of synonyms."},
+  {q:"'Their,' 'there,' and 'they're' all sound alike. This makes them examples of what?", opts:["Synonyms","Homophones","Antonyms","Verbs"], a:1, fact:"They sound identical but are spelled differently and mean different things."},
+  {q:"What do we call a word that shows an action, like 'run' or 'jump'?", opts:["A verb","A noun","An adjective","A preposition"], a:0, fact:"Every complete sentence needs at least one verb."},
+  {q:"A word like 'happy' or 'tall' that describes a noun is called what?", opts:["An adjective","An adverb","A verb","A conjunction"], a:0, fact:"Adjectives describe things; adverbs usually describe actions."},
+  {q:"A triangle with exactly two equal sides is called what?", opts:["An equilateral triangle","A scalene triangle","A square triangle","An isosceles triangle"], a:3, fact:"A scalene triangle, by contrast, has no equal sides at all."},
+  {q:"Pi describes the distance around which shape?", opts:["A circle","A square","A triangle","A cube"], a:0, fact:"That distance around a circle is called its circumference."},
+  {q:"How many sides does a pentagon have?", opts:["Five","Six","Seven","Four"], a:0, fact:"The word 'pentagon' comes from a Greek word meaning five."},
+  {q:"What do we call the answer to a division problem?", opts:["The product","The sum","The remainder","The quotient"], a:3, fact:"The sum comes from adding, and the difference comes from subtracting."},
+  {q:"Which color appears at the top, outer edge of a rainbow?", opts:["Violet","Red","Green","Blue"], a:1, fact:"Violet sits on the inner edge, with red on the outer edge."},
+  {q:"In which city can you see the Mona Lisa today?", opts:["Rome","London","Madrid","Paris"], a:3, fact:"It's displayed in the Louvre, one of the world's largest art museums."},
+  {q:"A standard violin has how many strings?", opts:["Six","Five","Four","Eight"], a:2, fact:"The violin is played with a bow drawn across the strings."},
+  {q:"Mixing red and yellow paint makes which color?", opts:["Green","Orange","Purple","Gray"], a:1, fact:"Mixing red and blue, meanwhile, makes purple."},
+  {q:"Guacamole comes from the cooking traditions of which country?", opts:["Italy","India","Greece","Mexico"], a:3, fact:"The word 'guacamole' comes from an ancient Aztec language called Nahuatl."},
+  {q:"Cinnamon sticks curl up as they dry from what part of the tree?", opts:["The roots","The leaves","The bark","The seeds"], a:2, fact:"Ginger, by contrast, comes from an underground root-like stem."},
+  {q:"Rice is a staple food for roughly what share of the world's people?", opts:["About half","About a tenth","Almost everyone","Very few"], a:0, fact:"Rice feeds more people worldwide than almost any other single crop."},
+  {q:"Which sauce, made from tomatoes, is a classic topping for both pizza and pasta?", opts:["Pesto","Marinara","Alfredo","Gravy"], a:1, fact:"Pesto is green and made from basil, while marinara is red and tomato-based."},
+  {q:"In soccer, which player is allowed to use their hands inside the goal area?", opts:["The striker","The captain","The defender","The goalkeeper"], a:3, fact:"Even the goalkeeper can only use their hands within a marked area near the goal."},
+  {q:"How many points is a standard basket, made close to the hoop, worth in basketball?", opts:["One point","Three points","Five points","Two points"], a:3, fact:"A shot made from behind the far arc is worth three points."},
+  {q:"About how often are the modern Summer Olympic Games held?", opts:["Every year","Every four years","Every two years","Every ten years"], a:1, fact:"The Winter Olympics are also held every four years, offset from the Summer Games."},
+  {q:"In tennis, what is it called when the score is tied at 40–40?", opts:["Deuce","Match","Fault","Set"], a:0, fact:"From deuce, a player must win two points in a row to take the game."},
+  {q:"Old thermometers used mercury to measure what?", opts:["Weight","Time","Temperature","Air pressure"], a:2, fact:"As it warmed up, the mercury expanded and rose up the thin tube."},
+  {q:"What word describes animals that are mostly active during the daytime?", opts:["Nocturnal","Diurnal","Aquatic","Dormant"], a:1, fact:"Humans are naturally diurnal, awake by day and asleep at night."},
+  {q:"The loud sound that follows a lightning bolt is called what?", opts:["An echo","A tremor","A shockquake","Thunder"], a:3, fact:"Thunder is the sound of air rapidly expanding after being superheated by the lightning."},
+  {q:"Roughly what percentage of the air is oxygen?", opts:["About 21%","About 78%","About 50%","About 5%"], a:0, fact:"Even though we need oxygen to live, it's actually the minority gas in the air."},
+  {q:"Which came first in time?", opts:["The Ice Age","The dinosaurs","The first humans","Woolly mammoths"], a:1, fact:"Non-bird dinosaurs vanished about 66 million years ago, long before the Ice Age."},
+  {q:"A fossil is usually the preserved remains or trace of what?", opts:["A once-living thing","A type of rock only","A mineral crystal","A meteorite"], a:0, fact:"Bones, shells, footprints, and even leaves can all become fossils."},
+  {q:"Tyrannosaurus rex is best known for having very small versions of what body part?", opts:["Its legs","Its tail","Its head","Its arms"], a:3, fact:"T. rex's arms were tiny compared to its massive body and powerful jaws."},
+  {q:"Which living animals are considered the closest relatives of dinosaurs today?", opts:["Lizards","Crocodiles","Birds","Frogs"], a:2, fact:"Birds are thought to have evolved directly from small feathered dinosaurs."},
+  {q:"The Mariana Trench is located in which ocean?", opts:["The Atlantic Ocean","The Indian Ocean","The Pacific Ocean","The Arctic Ocean"], a:2, fact:"It lies in the western Pacific, near the island of Guam."},
+  {q:"Roughly how many high tides does most coastline get each day?", opts:["Two","One","Four","Seven"], a:0, fact:"Most places see two high tides and two low tides in a day."},
+  {q:"What happens to coral during 'coral bleaching'?", opts:["It grows twice as fast","It changes into seaweed","It loses its color and can die","It becomes poisonous"], a:2, fact:"Bleaching often happens when the water gets too warm, stressing the coral."},
+  {q:"Which is the smallest of Earth's five oceans?", opts:["The Pacific Ocean","The Atlantic Ocean","The Arctic Ocean","The Southern Ocean"], a:2, fact:"The Arctic Ocean, around the North Pole, is largely covered by sea ice."},
+];
+
+const G3E_FINAL_FOLLOWS = [
+  {q:"Which is the largest continent by area?", opts:["Asia","Africa","North America","Antarctica"], a:0, fact:"Asia is home to more than half of all the people on Earth."},
+  {q:"What is the chemical symbol for oxygen?", opts:["Ox","Og","O","Oy"], a:2, fact:"Many chemical symbols are just the first letter or two of the element's name."},
+  {q:"Which planet do we live on?", opts:["Mars","Earth","Venus","Jupiter"], a:1, fact:"Earth is the third planet from the Sun and the only one known to support life."},
+  {q:"Shakespeare wrote mainly in which language?", opts:["Latin","French","Italian","English"], a:3, fact:"He wrote in an older form of English from about 400 years ago."},
+  {q:"Mount Everest is part of which mountain range?", opts:["The Andes","The Alps","The Himalayas","The Rockies"], a:2, fact:"The Himalayas sit between countries including Nepal, India, and China."},
+  {q:"Which of these animals is an omnivore?", opts:["A bear","A cow","A lion","A rabbit"], a:0, fact:"Cows are herbivores and lions are carnivores, but bears eat both plants and meat."},
+  {q:"How many degrees are in a full circle?", opts:["90 degrees","360 degrees","180 degrees","270 degrees"], a:1, fact:"A straight line makes a 180-degree angle, exactly half of a full circle."},
+];
+
+G3E_QUESTIONS.forEach((q,i)=>{ q.follow = G3E_FOLLOWS[i]; });
+G3E_FINAL_QUESTIONS.forEach((q,i)=>{ q.follow = G3E_FINAL_FOLLOWS[i]; });
+
 /* ============================ GROUPS REGISTRY ============================ */
 const GROUPS = {
   group2: {
@@ -865,9 +1037,15 @@ const GROUPS = {
     questions: QUESTIONS,
     finalQuestions: FINAL_QUESTIONS,
   },
+  group3easy: {
+    label: 'Group 3 Easy',
+    sub: 'Ages 11–13 · 60 questions · easy mode (direct, a step up from Group 2)',
+    questions: G3E_QUESTIONS,
+    finalQuestions: G3E_FINAL_QUESTIONS,
+  },
   group3: {
-    label: 'Group 3',
-    sub: 'Ages 11–13 · 109 questions, tougher mix',
+    label: 'Group 3 Hard',
+    sub: 'Ages 11–13 · 109 questions · hard mode (tougher, reasoning-based)',
     questions: G3_QUESTIONS,
     finalQuestions: G3_FINAL_QUESTIONS,
   },
