@@ -1029,6 +1029,99 @@ const G3E_FINAL_FOLLOWS = [
 G3E_QUESTIONS.forEach((q,i)=>{ q.follow = G3E_FOLLOWS[i]; });
 G3E_FINAL_QUESTIONS.forEach((q,i)=>{ q.follow = G3E_FINAL_FOLLOWS[i]; });
 
+/* ============================ MOVIE NIGHT — CAMP SUMMER MOVIES QUESTION BANK ============================ */
+const MOVIE_QUESTIONS = [
+  {cat:"GOAT", diff:"E", q:"In the animated movie GOAT, what kind of animal is the main character, Will Harris?", opts:["A lion","A goat","A panther","A wolf"], a:1, fact:"Will is a small goat chasing a big dream in a world of much bigger, tougher athletes."},
+  {cat:"GOAT", diff:"M", q:"What sport does Will dream of playing professionally in GOAT?", opts:["Basketball","Roarball","Soccer","Football"], a:1, fact:"Roarball is a made-up, high-intensity, full-contact sport for the movie's world of anthropomorphic animals."},
+  {cat:"GOAT", diff:"H", q:"Who is Will's idol, the star roarball player he grew up admiring?", opts:["Chief Bogo, a buffalo","Duke Weaselton, a weasel","Jett Fillmore, a panther","King George, a beaver"], a:2, fact:"Jett Fillmore is a black panther and roarball legend Will has looked up to since he was little."},
+  {cat:"The Sandlot", diff:"E", q:"What do the kids nickname the huge, scary dog that lives next door to the sandlot?", opts:["Cujo","Fang","Killer","The Beast"], a:3, fact:"The Beast is actually a gentle old English Mastiff named Hercules."},
+  {cat:"The Sandlot", diff:"M", q:"Whose priceless autographed baseball do the boys accidentally lose over the fence?", opts:["Babe Ruth's","Mickey Mantle's","Lou Gehrig's","Joe DiMaggio's"], a:0, fact:"Smalls didn't realize the ball was a priceless Babe Ruth autograph — he thought it was just an old ball."},
+  {cat:"The Sandlot", diff:"H", q:"What famous line does Ham yell at Smalls right after he strikes out for the first time?", opts:["\"Nice going, rookie!\"","\"You're killing me, Smalls!\"","\"Strike three, dummy!\"","\"Get outta here!\""], a:1, fact:"\"You're killing me, Smalls!\" became one of the most quoted lines in sports-movie history."},
+  {cat:"Harry Potter", diff:"E", q:"What is the name of the school Harry Potter attends?", opts:["Beauxbatons","Durmstrang","Hogwarts","Ilvermorny"], a:2, fact:"Hogwarts School of Witchcraft and Wizardry has been welcoming young wizards since the Middle Ages."},
+  {cat:"Harry Potter", diff:"M", q:"Which magical hat sorts new students into their houses at Hogwarts?", opts:["The Wishing Hat","The Wizard's Cap","The House Hat","The Sorting Hat"], a:3, fact:"The Sorting Hat looks inside a student's mind to decide where they belong."},
+  {cat:"Harry Potter", diff:"H", q:"What is guarding the trapdoor that leads toward the Sorcerer's Stone?", opts:["A three-headed dog named Fluffy","A dragon","A basilisk","A troll"], a:0, fact:"Fluffy belongs to the giant groundskeeper Hagrid, who lets slip that music puts him to sleep."},
+  {cat:"The Greatest Showman", diff:"E", q:"The Greatest Showman is loosely based on the life of which real 19th-century showman?", opts:["Buffalo Bill","P.T. Barnum","Harry Houdini","Walt Disney"], a:1, fact:"P.T. Barnum built one of the most famous traveling circuses in American history."},
+  {cat:"The Greatest Showman", diff:"M", q:"Which actor plays P.T. Barnum in The Greatest Showman?", opts:["Zac Efron","Ryan Reynolds","Hugh Jackman","Robert Downey Jr."], a:2, fact:"Hugh Jackman also sings lead vocals on most of the film's big musical numbers."},
+  {cat:"The Greatest Showman", diff:"H", q:"Which powerful anthem, sung by the circus performers, became the movie's most popular song?", opts:["\"A Million Dreams\"","\"Never Enough\"","\"Rewrite the Stars\"","\"This Is Me\""], a:3, fact:"\"This Is Me\" won a Golden Globe for Best Original Song and became an anthem about self-acceptance."},
+  {cat:"Hoppers", diff:"E", q:"In Hoppers, what animal does Mabel 'hop' her mind into so she can talk with animals?", opts:["A beaver","A raccoon","A squirrel","A fox"], a:0, fact:"Mabel uses brand-new technology to control a lifelike robotic beaver body."},
+  {cat:"Hoppers", diff:"M", q:"What is the name of the charismatic beaver Mabel befriends in Hoppers?", opts:["Duke Weaselton","King George","Hei Hei","Bushron"], a:1, fact:"King George helps Mabel navigate the mysteries of the animal world."},
+  {cat:"Hoppers", diff:"H", q:"Who is the smooth-talking human mayor whose plans threaten the animals in Hoppers?", opts:["Mayor Lionheart","Dawn Bellwether","Jerry Generazzo","Gary De'Snake"], a:2, fact:"Jerry Generazzo is voiced by Jon Hamm, playing a local mayor with big plans that put the animals' home at risk."},
+  {cat:"Moana 2", diff:"E", q:"Who is Moana's demigod best friend and traveling companion?", opts:["Hei Hei","Tamatoa","Te Ka","Maui"], a:3, fact:"Dwayne 'The Rock' Johnson returns to voice the mighty, tattoo-covered Maui."},
+  {cat:"Moana 2", diff:"M", q:"In Moana 2, Moana sets out to find a legendary sunken island. What is it called?", opts:["Motufetu","Motunui","Te Fiti","Lalotai"], a:0, fact:"Motufetu once connected all the islands of Oceania before it vanished beneath the waves."},
+  {cat:"Moana 2", diff:"H", q:"Which storm god sank the island and cursed the seas in Moana 2?", opts:["Maui","Nalo","Tamatoa","Te Ka"], a:1, fact:"Nalo wanted power over mortals, so he separated the islands of Oceania by sinking Motufetu."},
+  {cat:"Wall-E", diff:"E", q:"What does the robot WALL-E spend his days doing on an abandoned Earth?", opts:["Repairing spaceships","Growing crops","Compacting and collecting trash","Building robots"], a:2, fact:"WALL-E has been cleaning up Earth alone for 700 years by the time the movie begins."},
+  {cat:"Wall-E", diff:"M", q:"What is the name of the sleek robot who comes to Earth searching for signs of life?", opts:["M-O","AUTO","BURN-E","EVE"], a:3, fact:"EVE is sent from the humans' spaceship to scan Earth for any sign it can support life again."},
+  {cat:"Wall-E", diff:"H", q:"What single object does WALL-E discover that proves life can grow on Earth again?", opts:["A small green plant","A seed packet","A flower pot","A tree branch"], a:0, fact:"The tiny plant WALL-E finds and protects becomes the key to humanity returning to Earth."},
+  {cat:"Zootopia", diff:"E", q:"What kind of animal is Officer Judy Hopps, the first of her kind on the police force?", opts:["A fox","A rabbit","A sloth","A lion"], a:1, fact:"Judy graduates top of her class to become Zootopia's first rabbit police officer."},
+  {cat:"Zootopia", diff:"M", q:"What is the name of the sly fox who becomes Judy's partner in Zootopia?", opts:["Duke Weaselton","Gideon Grey","Nick Wilde","Finnick"], a:2, fact:"Nick starts out as a small-time con artist before teaming up with Judy."},
+  {cat:"Zootopia", diff:"H", q:"What mysterious substance is causing predators in Zootopia to act 'savage'?", opts:["Toxic gas","A strange virus","Moon dust","Night howlers"], a:3, fact:"Night howlers are actually flowers whose extract was being used as a weapon to turn predators wild."},
+  {cat:"Zootopia 2", diff:"E", q:"Who is the mysterious new character whose arrival kicks off the mystery in Zootopia 2?", opts:["Gary De'Snake","Nick Wilde","Duke Weaselton","Flash"], a:0, fact:"Gary's arrival turns the whole city upside down and sends Judy and Nick on a new case."},
+  {cat:"Zootopia 2", diff:"M", q:"To crack the case in Zootopia 2, what do Judy and Nick have to do?", opts:["Retire from the force","Go undercover","Move to a new city","Start a business"], a:1, fact:"Their undercover work takes them to unexpected new corners of the city."},
+  {cat:"Zootopia 2", diff:"H", q:"Which powerful family causes trouble for Judy and Nick in Zootopia 2?", opts:["The Bellwethers","The Bogos","The Lynxleys","The Wildes"], a:2, fact:"The Lynxley family's cast includes characters voiced by Andy Samberg, David Strathairn, Macaulay Culkin, and Brenda Song."},
+  {cat:"The Parent Trap", diff:"E", q:"Where do twin sisters Hallie and Annie first meet, not realizing they're actually related?", opts:["School","The airport","A wedding","Summer camp"], a:3, fact:"They're both stunned to run into a lookalike stranger on the very first day of camp."},
+  {cat:"The Parent Trap", diff:"M", q:"One actress plays both twin sisters in The Parent Trap. Who is she?", opts:["Lindsay Lohan","Hilary Duff","Amanda Bynes","Dakota Fanning"], a:0, fact:"Clever camera tricks and a body double let Lindsay Lohan play both twins on screen together."},
+  {cat:"The Parent Trap", diff:"H", q:"After the twins swap places to meet the parent they never knew, what do they ultimately scheme to do?", opts:["Run away from home","Get their divorced parents back together","Start a band","Win a talent show"], a:1, fact:"The girls hatch plan after plan to reunite their parents, Nick and Elizabeth, once and for all."},
+];
+
+/* A more-specific follow-up (bonus) question for every main movie question, IN THE SAME ORDER. */
+const MOVIE_FOLLOWS = [
+  {q:"What is Will's catchphrase about proving that being small doesn't matter?", opts:["\"Smalls can ball!\"","\"Never give up!\"","\"Go big or go home!\"","\"Size doesn't matter!\""], a:0, fact:"Will spends the movie proving his tiny size is no match for his big heart."},
+  {q:"Which real NBA superstar lent his voice to a character in GOAT?", opts:["LeBron James","Stephen Curry","Kevin Durant","Giannis Antetokounmpo"], a:1, fact:"Stephen Curry joined the voice cast alongside fellow athletes Dwyane Wade and Gabrielle Union."},
+  {q:"Which actor, known for Stranger Things, voices Will Harris in GOAT?", opts:["Jaden Smith","Miles Brown","Caleb McLaughlin","Marcus Scribner"], a:2, fact:"Caleb McLaughlin, known for playing Lucas on Stranger Things, voices Will in GOAT."},
+  {q:"What is the real name of the boy nicknamed 'Smalls' in The Sandlot?", opts:["Benny Rodriguez","Ham Porter","Squints","Scotty Smalls"], a:3, fact:"Scotty is new in town and doesn't know a thing about baseball when the movie begins."},
+  {q:"What is Benny Rodriguez's nickname, earned for how fast he runs?", opts:["Benny 'The Jet'","Benny 'The Rocket'","Benny 'The Flash'","Benny 'The Bullet'"], a:0, fact:"Benny is the best player on the sandlot, and everyone knows it."},
+  {q:"At the community pool, which boy fakes drowning just to get a kiss from lifeguard Wendy Peffercorn?", opts:["Ham","Squints","Yeah-Yeah","Bertram"], a:1, fact:"Squints' plan works — Wendy gives him mouth-to-mouth, and he kisses her right back."},
+  {q:"Which house does the Sorting Hat place Harry Potter in?", opts:["Slytherin","Hufflepuff","Gryffindor","Ravenclaw"], a:2, fact:"The Hat actually considered Slytherin first, but Harry asked for anything but that."},
+  {q:"What sport do students play flying on broomsticks at Hogwarts?", opts:["Broomball","Sky Hockey","Wizard Ball","Quidditch"], a:3, fact:"Harry becomes the youngest Quidditch Seeker in a century."},
+  {q:"What is the name of the powerful, dangerous wizard who wants the Sorcerer's Stone for himself?", opts:["Lord Voldemort","Severus Snape","Draco Malfoy","Argus Filch"], a:0, fact:"Voldemort is so feared that most wizards are scared to even say his name."},
+  {q:"What kind of business does P.T. Barnum start that grows into his famous circus?", opts:["A theater company","A traveling museum of curiosities","A zoo","A magic shop"], a:1, fact:"Barnum's first attraction was a wax museum before he added live performers."},
+  {q:"Which actress plays trapeze artist Anne Wheeler, who sings the duet 'Rewrite the Stars'?", opts:["Rebecca Ferguson","Keala Settle","Zendaya","Michelle Williams"], a:2, fact:"Zendaya performed her own aerial trapeze stunts for many of the scenes."},
+  {q:"Who plays bearded lady Lettie Lutz, who leads the song 'This Is Me'?", opts:["Zendaya","Rebecca Ferguson","Michelle Williams","Keala Settle"], a:3, fact:"Keala Settle's powerful performance of 'This Is Me' became the emotional heart of the film."},
+  {q:"What is the name of the human girl at the center of Hoppers?", opts:["Mabel","Judy","Moana","Hallie"], a:0, fact:"Mabel is an animal lover who jumps at the chance to finally talk to them directly."},
+  {q:"Who directed Hoppers, previously known for creating the show 'We Bare Bears'?", opts:["Pete Docter","Daniel Chong","Byron Howard","Jared Bush"], a:1, fact:"Daniel Chong brought his animation background to this new animal-adventure story."},
+  {q:"What newly invented technology lets Mabel enter a robotic beaver body?", opts:["A magic potion","A time machine","A mind-hopping consciousness-transfer device","A shrinking ray"], a:2, fact:"The 'hop' technology lets a human's mind control a lifelike robot animal from afar."},
+  {q:"What is the name of Moana's home island?", opts:["Motufetu","Lalotai","Te Fiti","Motunui"], a:3, fact:"Motunui is the island Moana has protected and explored since the very first movie."},
+  {q:"Which new crew member on Moana's canoe is a brilliant engineer?", opts:["Loto","Moni","Kele","Hei Hei"], a:0, fact:"Loto helps keep the canoe running on their long, dangerous voyage."},
+  {q:"Which crew member is the group's designated storyteller?", opts:["Loto","Moni","Kele","Maui"], a:1, fact:"Moni is a huge fan of legendary tales — especially ones about Maui."},
+  {q:"What massive company originally caused Earth to become covered in trash?", opts:["MegaCorp","GreenTech","Buy n Large","EarthCo"], a:2, fact:"Buy n Large ran nearly everything on Earth before the planet was abandoned."},
+  {q:"What is the name of the giant spaceship where the last humans have been living?", opts:["The Odyssey","The Endeavor","The Ark","The Axiom"], a:3, fact:"Generations of humans have lived aboard the Axiom, floating in comfortable chairs."},
+  {q:"What tiny cleaning robot becomes WALL-E's rival for cleanliness aboard the ship?", opts:["M-O","AUTO","EVE","GO-4"], a:0, fact:"M-O is obsessed with cleaning up every speck of 'foreign contaminant' WALL-E tracks in."},
+  {q:"Which animal works painfully slowly at the DMV in one of the movie's most famous scenes?", opts:["Nick Wilde","Flash the sloth","Chief Bogo","Bellwether"], a:1, fact:"Flash's snail's-pace jokes make the DMV scene one of the film's most quoted."},
+  {q:"Who is the pop-star gazelle whose music plays throughout Zootopia?", opts:["Shakira","Judy Hopps","Gazelle","Bellwether"], a:2, fact:"Gazelle is voiced and sung by Shakira, who wrote the hit song 'Try Everything' for the film."},
+  {q:"Who is revealed to be the true villain secretly behind the Night Howler plot?", opts:["Mayor Lionheart","Nick Wilde","Chief Bogo","Assistant Mayor Bellwether"], a:3, fact:"Bellwether, a sheep, wanted to turn prey against predators to seize power for herself."},
+  {q:"Which pop-star gazelle returns to voice her role in Zootopia 2?", opts:["Shakira","Beyoncé","Katy Perry","Ariana Grande"], a:0, fact:"Shakira reprises her role as Gazelle for the sequel."},
+  {q:"What kind of animal is Gary, the mysterious new arrival in Zootopia 2?", opts:["A lizard","A snake","A crocodile","A turtle"], a:1, fact:"Gary De'Snake is voiced by Ke Huy Quan."},
+  {q:"Which returning character is the tough Cape buffalo police chief?", opts:["Chief Wilde","Mayor Lionheart","Chief Bogo","Duke Weaselton"], a:2, fact:"Chief Bogo runs the Zootopia Police Department with a famously no-nonsense attitude."},
+  {q:"What is the name of the summer camp where the twins meet in The Parent Trap?", opts:["Camp Wannabe","Camp Firewood","Camp Rock","Camp Walden"], a:3, fact:"Camp Walden is where the whole story kicks off with a prank war between look-alike strangers."},
+  {q:"One twin grows up in California with her dad, and the other grows up where, with her mom?", opts:["London, England","Paris, France","New York City","Sydney, Australia"], a:0, fact:"The twins had been split up between two continents since they were babies."},
+  {q:"What is the name of the family's longtime housekeeper who helps the girls with their plan?", opts:["Martin","Chessy","Meredith","Elizabeth"], a:1, fact:"Chessy is in on the girls' secret and helps keep their swap under wraps."},
+];
+
+/* Trickier movie questions saved for the Final round (kept out of the main deck). */
+const MOVIE_FINAL_QUESTIONS = [
+  {cat:"The Sandlot", q:"In The Sandlot, the boys' neighbor Mr. Mertle turns out to be a former pro ballplayer who went blind from a baseball injury. Which real Hall of Fame legend does he mention having once played against?", opts:["Babe Ruth","Lou Gehrig","Ty Cobb","Jackie Robinson"], a:0, fact:"Mr. Mertle even says he 'coulda been better than the Babe' if not for his injury."},
+  {cat:"Harry Potter", q:"In Harry Potter and the Sorcerer's Stone, the Mirror of Erised shows a person their deepest desire. What does Harry see when he looks into it?", opts:["A pile of treasure","His parents standing beside him","Himself as a famous Quidditch star","The Sorcerer's Stone"], a:1, fact:"Dumbledore warns Harry that people have wasted away in front of the mirror, entranced by what they see."},
+  {cat:"The Greatest Showman", q:"The Greatest Showman's title character partners with a young playwright to bring more respectability to his shows. What is that character's name?", opts:["P.T. Barnum","James Bailey","Phillip Carlyle","Jenny Lind"], a:2, fact:"Phillip Carlyle, played by Zac Efron, later falls for trapeze artist Anne Wheeler."},
+  {cat:"Moana 2", q:"According to Moana 2, besides stormy seas and curses, which mischievous coconut-armored creatures make Moana's voyage more dangerous?", opts:["The Night Howlers","The Heartless","Tamatoa's crabs","The Kakamora"], a:3, fact:"The Kakamora, small coconut-covered pirates, first appeared in the original Moana and return to cause trouble in the sequel."},
+  {cat:"Wall-E", q:"WALL-E stands for Waste Allocation Load Lifter: Earth-Class. What does his robot friend EVE's name stand for?", opts:["Extraterrestrial Vegetation Evaluator","Earth Vessel Explorer","Emergency Vehicle Escort","Extraterrestrial Vessel Explorer"], a:0, fact:"EVE's full name reflects her mission: scanning Earth for any sign that plants can grow again."},
+  {cat:"Zootopia", q:"In Zootopia, what is revealed to be the true cause behind predators turning 'savage,' rather than some natural instinct?", opts:["A disease spread by rats","A flower extract called Night Howlers, used as a weapon","Moonlight exposure","Eating too much meat"], a:1, fact:"Assistant Mayor Bellwether was secretly weaponizing Night Howler serum to turn predators against prey."},
+  {cat:"The Parent Trap", q:"In The Parent Trap, the twins' father Nick runs a vineyard. In which California wine region is it located?", opts:["Sonoma","Santa Barbara","Napa Valley","Temecula"], a:2, fact:"Nick Parker's Napa Valley vineyard is where Annie, posing as Hallie, has to adjust to a whole new life."},
+];
+
+/* Follow-ups for the Movie Final Question pool, in the same order. */
+const MOVIE_FINAL_FOLLOWS = [
+  {q:"What career-ending injury did Mr. Mertle suffer as a young ballplayer?", opts:["He was hit in the face by a baseball and went blind","He broke his leg sliding into home","He injured his throwing arm","He was struck by lightning"], a:0, fact:"He was blinded after being hit by a line drive, ending his playing days for good."},
+  {q:"What is the name of the magic mirror that shows a person's deepest desire?", opts:["The Mirror of Truth","The Mirror of Erised","The Looking Glass of Dreams","The Reflecting Glass"], a:1, fact:"\"Erised\" is \"desire\" spelled backwards."},
+  {q:"Which trapeze performer does Phillip Carlyle fall in love with in The Greatest Showman?", opts:["Lettie Lutz","Charity Barnum","Anne Wheeler","Jenny Lind"], a:2, fact:"Their romance was considered controversial for the era because of the difference in their backgrounds."},
+  {q:"In the very first Moana movie, what do the Kakamora attack Moana's boat to steal?", opts:["Her supplies","Her canoe","Maui's hook","The Heart of Te Fiti"], a:3, fact:"The tiny coconut-armored pirates chase Moana's boat in a memorable action sequence."},
+  {q:"What does WALL-E's own name stand for?", opts:["Waste Allocation Load Lifter: Earth-Class","World Automated Labor Engine","Waste Analysis and Lifting Equipment","Water Activated Life Explorer"], a:0, fact:"He's a robot originally built to clean up Earth's trash, one compacted cube at a time."},
+  {q:"Who is the mastermind secretly behind the Night Howler plot in Zootopia?", opts:["Mayor Lionheart","Assistant Mayor Bellwether","Nick Wilde","Chief Bogo"], a:1, fact:"Bellwether, a sheep, wanted to turn prey against predators to seize power."},
+  {q:"How do Hallie and Annie first realize they might be twins separated at birth?", opts:["A camp counselor tells them","They find matching birth certificates","They look identical and compare family photos","Their parents reunite by chance"], a:2, fact:"After a prank war lands them both in the isolation cabin together, they notice they look exactly alike."},
+];
+
+MOVIE_QUESTIONS.forEach((q,i)=>{ q.follow = MOVIE_FOLLOWS[i]; });
+MOVIE_FINAL_QUESTIONS.forEach((q,i)=>{ q.follow = MOVIE_FINAL_FOLLOWS[i]; });
+
 /* ============================ GROUPS REGISTRY ============================ */
 const GROUPS = {
   group2: {
@@ -1036,6 +1129,12 @@ const GROUPS = {
     sub: 'Ages 8–10 · classic mixed trivia',
     questions: QUESTIONS,
     finalQuestions: FINAL_QUESTIONS,
+  },
+  movies: {
+    label: 'Movie Night',
+    sub: 'This summer\'s camp movies · GOAT, Sandlot, Harry Potter, Greatest Showman, Hoppers, Moana 2, Wall-E, Zootopia, Zootopia 2, Parent Trap',
+    questions: MOVIE_QUESTIONS,
+    finalQuestions: MOVIE_FINAL_QUESTIONS,
   },
   group3easy: {
     label: 'Group 3 Easy',
